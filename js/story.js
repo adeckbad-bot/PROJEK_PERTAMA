@@ -8,10 +8,9 @@
 
 const HERO_NAME = 'Zulaikha';
 
-// The creature has no name in the series yet. When you choose one,
-// write it in both places below (for example ms: 'Comot', en: 'Comot').
-const CREATURE = { ms: 'Makhluk Misteri', en: 'the Mystery Creature' };
-const CREATURE_TAG = { ms: 'Makhluk Misteri', en: 'Mystery Creature' };
+// The creature's name. "Gebu" means soft and fluffy.
+const CREATURE = { ms: 'Gebu', en: 'Gebu' };
+const CREATURE_TAG = { ms: 'Gebu', en: 'Gebu' };
 const FAIRY = { ms: 'Pari-Pari Biru', en: 'the Blue Fairy' };
 const FAIRY_TAG = { ms: 'Pari-Pari Biru', en: 'Blue Fairy' };
 
@@ -42,7 +41,8 @@ const UI = {
 };
 
 // who: 'narrator', 'hero' (Zulaikha) or 'fairy' (the Blue Fairy).
-// The creature does not speak, as in the series: it shows its feelings instead.
+// Gebu does not speak, as in the series: it shows its feelings instead.
+// style (on each place): which look Zulaikha has there, like the episode's style.
 const PROLOGUE = [
   { who: 'narrator', ms: '{Z} telah mengembara jauh, melalui dunia-dunia ajaib yang bersambung.', en: '{Z} has travelled far, through a chain of connected magical worlds.' },
   { who: 'narrator', ms: 'Bersama {C} dan {F}, {Z} sudah melalui banyak cabaran.', en: 'Together with {C} and {F}, {Z} has faced many challenges.' },
@@ -53,7 +53,7 @@ const PROLOGUE = [
 
 const WORLDS = [
   {
-    id: 'pulau-angin', icon: '🌬️', bg: 'bg-angin',
+    id: 'pulau-angin', icon: '🌬️', bg: 'bg-angin', style: 'storybook',
     name: { ms: 'Pulau Angin', en: 'Pulau Angin (Wind Island)' },
     decor: [['☁️', 4, 8, 5], ['🏝️', 80, 20, 5], ['🌸', 10, 78, 3], ['☁️', 62, 4, 4], ['🪁', 90, 64, 3], ['🌼', 86, 84, 2.5]],
     quiz: { type: 'count', items: ['cloud', 'flower', 'kite', 'bird'] },
@@ -64,7 +64,7 @@ const WORLDS = [
     outro: [{ who: 'hero', ms: 'Kincir angin berpusing! Kita boleh teruskan perjalanan!', en: 'The windmills are turning! We can keep going!' }],
   },
   {
-    id: 'sky-village', icon: '🗺️', bg: 'bg-village',
+    id: 'sky-village', icon: '🗺️', bg: 'bg-village', style: 'anime',
     name: { ms: 'Kampung Langit', en: 'Sky Village' },
     decor: [['🏘️', 4, 22, 5], ['☁️', 40, 4, 4], ['🏡', 84, 24, 4], ['☁️', 88, 6, 3], ['🌿', 12, 82, 3], ['🕊️', 66, 14, 2.5]],
     quiz: { type: 'shape', visual: 'map' },
@@ -75,7 +75,7 @@ const WORLDS = [
     outro: [{ who: 'hero', ms: 'Peta itu bercahaya! Sekarang kita tahu jalan pulang!', en: 'The map is glowing! Now we know the way home!' }],
   },
   {
-    id: 'floating-islands', icon: '🌉', bg: 'bg-islands',
+    id: 'floating-islands', icon: '🌉', bg: 'bg-islands', style: 'anime',
     name: { ms: 'Dunia Pulau Terapung', en: 'Floating Island World' },
     decor: [['🏞️', 6, 18, 5], ['🏰', 82, 10, 4], ['☁️', 44, 6, 4], ['🏝️', 88, 64, 4], ['🌊', 8, 80, 3]],
     quiz: { type: 'add', items: ['rock', 'star'] },
@@ -86,9 +86,9 @@ const WORLDS = [
     outro: [{ who: 'hero', ms: 'Jambatan sudah kuat semula. Terima kasih, kawan-kawan!', en: 'The bridge is strong again. Thank you, friends!' }],
   },
   {
-    id: 'ancient-tree', icon: '🌳', bg: 'bg-tree',
+    id: 'ancient-tree', icon: '🌳', bg: 'bg-tree', style: '3d',
     name: { ms: 'Pokok Purba', en: 'The Ancient Tree' },
-    decor: [['🌳', 4, 16, 7], ['🍃', 20, 80, 2.5], ['🌲', 84, 18, 6], ['✨', 60, 10, 2.5], ['🍄', 90, 80, 2.5]],
+    decor: [['🌿', 30, 84, 3], ['🍃', 20, 80, 2.5], ['🌲', 84, 18, 6], ['✨', 60, 10, 2.5], ['🍄', 90, 80, 2.5]],
     quiz: { type: 'letter' },
     intro: [
       { who: 'narrator', ms: 'Tempat keempat: Pokok Purba dan Hutan Tersembunyi.', en: 'Fourth stop: the Ancient Tree and the Hidden Forest.' },
@@ -97,7 +97,7 @@ const WORLDS = [
     outro: [{ who: 'hero', ms: 'Simbol emas bercahaya! Laluan rahsia sudah terbuka!', en: 'The golden symbol is glowing! The secret path is open!' }],
   },
   {
-    id: 'enchanted-forest', icon: '🦋', bg: 'bg-forest',
+    id: 'enchanted-forest', icon: '🦋', bg: 'bg-forest', style: '3d',
     name: { ms: 'Hutan Ajaib', en: 'The Enchanted Forest' },
     decor: [['🌳', 4, 26, 6], ['🦋', 70, 10, 2.5], ['🌳', 84, 24, 7], ['🍄', 18, 78, 3], ['🌸', 88, 78, 2.5], ['✨', 40, 8, 2]],
     quiz: { type: 'color' },

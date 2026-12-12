@@ -239,3 +239,5 @@ button { font: inherit; cursor: pointer; border: none; }
 
 /* the tree engraving for the letter quiz */
 .word.engraving { color: #6b4a2b; text-shadow: 0 2px 0 #fff3; }
+
+#journey-walker .head-img { object-fit: cover; object-position: 50% 0; border-radius: 50%; background: #fff3d6; border: 2px solid #fff; }

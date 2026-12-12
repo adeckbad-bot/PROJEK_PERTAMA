@@ -1,20 +1,30 @@
 // Character pictures.
 // The Blue Fairy and the creature are cut out from the series' character sheets.
-// Zulaikha is drawn below in her series outfit (navy hijab with a red flower clip,
+// Zulaikha comes from frames of the series videos (one picture per style).
+// The drawing below is only used if a picture is missing. It shows her series outfit (navy hijab with a red flower clip,
 // striped top, red skirt, white leggings, pink shoes). To use a picture of Zulaikha
 // from the series instead, put it in the images folder and set its path here,
 // for example: zulaikha: 'images/zulaikha.webp'.
 
 const IMAGES = {
   zulaikha: '',
+  // Zulaikha in each art style, cut out from frames of the series videos.
+  zulaikhaStyles: {
+    '3d': 'images/zulaikha-3d.webp',
+    anime: 'images/zulaikha-anime.webp',
+    storybook: 'images/zulaikha-storybook.webp',
+  },
   creature: 'images/creature.webp',
   creatureFront: 'images/creature-front.webp',
   fairy: 'images/fairy.webp',
 };
 
 const Art = {
-  zulaikha() {
-    if (IMAGES.zulaikha) return `<img class="char zulaikha" src="${IMAGES.zulaikha}" alt="Zulaikha">`;
+  style: 'storybook', // the style used for the current screen
+
+  zulaikha(style = Art.style) {
+    const src = IMAGES.zulaikhaStyles[style] || IMAGES.zulaikha;
+    if (src) return `<img class="char zulaikha" src="${src}" alt="Zulaikha">`;
     return `
     <svg class="char zulaikha" viewBox="0 0 100 166" aria-label="Zulaikha">
       <defs>
@@ -77,7 +87,8 @@ const Art = {
 
   // Small head used on the journey bar at the top.
   zulaikhaHead() {
-    if (IMAGES.zulaikha) return `<img src="${IMAGES.zulaikha}" alt="">`;
+    const src = IMAGES.zulaikhaStyles.storybook || IMAGES.zulaikha;
+    if (src) return `<img class="head-img" src="${src}" alt="">`;
     return `
     <svg viewBox="15 12 70 70">
       <path d="M17 58 Q17 16 50 14 Q83 16 83 58 L80 82 Q50 90 20 82 Z" fill="#1d3461"/>

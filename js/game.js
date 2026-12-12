@@ -117,6 +117,7 @@
 
   // ---------- TITLE ----------
   function showTitle() {
+    Art.style = 'storybook';
     setView(renderTitle, () => speak(t(UI.title)));
   }
   function renderTitle() {
@@ -180,6 +181,7 @@
   let walkFrom = null;
 
   function showMap() {
+    Art.style = 'storybook';
     const atHomeDoor = state.done >= WORLDS.length;
     setView(renderMap, () => speak(t(atHomeDoor ? UI.mapHome : UI.mapHint)));
   }
@@ -232,6 +234,7 @@
 
   function enterWorld(w) {
     const world = WORLDS[w];
+    Art.style = world.style;
     showStory(world.intro, world.bg, world.decor, () => startQuiz(w));
   }
 
@@ -333,6 +336,7 @@
 
   // ---------- ENDING ----------
   function showEnding() {
+    Art.style = 'storybook';
     showStory(EPILOGUE, 'bg-home', HOME_DECOR, () => {
       sfx.win();
       setView(renderCelebrate, () => speak(t(UI.congrats) + ' ' + t(UI.homeSafe)));

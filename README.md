@@ -2,8 +2,8 @@
 
 An educational story game for children aged 4–6, in **Bahasa Melayu and English**.
 
-Based on the series **"Zulaikha: The Journey Between Worlds"**. After her adventures with the
-Mystery Creature and the Blue Fairy (Pari-Pari Biru), Zulaikha travels back home through the
+Based on the series **"Zulaikha: The Journey Between Worlds"**. After her adventures with
+Gebu and the Blue Fairy (Pari-Pari Biru), Zulaikha travels back home through the
 places from the series. At each place the child answers 3 easy questions, and every correct
 answer moves Zulaikha closer to home.
 
@@ -30,14 +30,15 @@ Open `index.html` in a web browser (Chrome, Safari or Edge).
 
 ## How to change the story
 All the words are in **`js/story.js`**:
-- `CREATURE` — the creature's name (it has no name in the series yet, so it is "Makhluk Misteri").
+- `CREATURE` — the creature's name: **Gebu** ("soft and fluffy").
+- `style` on each place — which art style Zulaikha has there (`3d`, `anime` or `storybook`), like the series.
 - `PROLOGUE` — the opening story.
 - `WORLDS` — each place: its name, story lines and question type.
 - `EPILOGUE` — the ending at home.
 
-The Blue Fairy and the creature pictures in `images/` are cut out from the series character sheets.
-Zulaikha is drawn in her series outfit. To use a picture of Zulaikha from the series instead,
-put it in `images/` and set its path in `IMAGES` at the top of `js/art.js`.
+The pictures in `images/` are cut out from the series: the Blue Fairy and Gebu from the
+character sheets, and Zulaikha in three styles (3D, anime, storybook) from frames of the videos.
+The paths are set in `IMAGES` at the top of `js/art.js`.
 
 ## Files
 - `index.html` — the page
