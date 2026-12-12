@@ -34,7 +34,11 @@
   }
 
   // ---------- text helpers ----------
-  function fill(text) { return text.replace(/\{Z\}/g, HERO_NAME).replace(/\{C\}/g, CREATURE_NAME); }
+  function fill(text) {
+    return text.replace(/\{Z\}/g, HERO_NAME)
+      .replace(/\{C\}/g, CREATURE[state.lang])
+      .replace(/\{F\}/g, FAIRY[state.lang]);
+  }
   function t(obj) { return fill(obj[state.lang]); }
 
   // ---------- speech (reads text aloud for children who cannot read yet) ----------
@@ -63,7 +67,7 @@
     u.pitch = pitch;
     speechSynthesis.speak(u);
   }
-  const PITCH = { narrator: 1.0, hero: 1.25, creature: 1.6 };
+  const PITCH = { narrator: 1.0, hero: 1.25, fairy: 1.45 };
 
   // ---------- sound effects ----------
   let actx = null;
@@ -123,7 +127,7 @@
         <div class="title-wrap">
           <h1 class="title">${t(UI.title)}</h1>
           <p class="subtitle">${t(UI.subtitle)}</p>
-          <div class="title-chars bob">${Art.zulaikha()}${Art.creature()}</div>
+          <div class="title-chars bob">${Art.zulaikha()}${Art.creatureFront()}<span class="fairy-float">${Art.fairy()}</span></div>
           <div class="btn-row">
             ${midway ? `<button class="big-btn" data-act="continue">▶ ${t(UI.continue)}</button>` : ''}
             <button class="big-btn ${midway ? 'secondary' : ''}" data-act="new">${midway ? '↺ ' + t(UI.restart) : '▶ ' + t(UI.play)}</button>
@@ -144,13 +148,14 @@
     const render = () => {
       const line = lines[i];
       const who = line.who;
-      const nameTag = who === 'hero' ? HERO_NAME : who === 'creature' ? CREATURE_NAME : '';
+      const nameTag = who === 'hero' ? HERO_NAME : who === 'fairy' ? t(FAIRY_TAG) : '';
       screen.innerHTML = `
         <section class="scene ${bg}">
           ${decor(decorList)}
           <div class="stage">
+            <div class="actor fairy-actor ${who === 'fairy' ? 'talking' : 'hover'}">${Art.fairy()}</div>
             <div class="actor ${who === 'hero' ? 'talking' : ''}">${Art.zulaikha()}</div>
-            <div class="actor small ${who === 'creature' ? 'talking' : ''}">${Art.creature()}</div>
+            <div class="actor creature-actor">${Art.creature()}</div>
           </div>
           <div class="bubble ${who}">
             ${nameTag ? `<div class="name-tag">${nameTag}</div>` : ''}
@@ -261,7 +266,8 @@
         <div class="quiz-layout">
           <div class="quiz-chars">
             <div class="actor hero-quiz">${Art.zulaikha()}</div>
-            <div class="actor small">${Art.creature()}</div>
+            <div class="actor small">${Art.creatureFront()}</div>
+            <div class="quiz-fairy hover">${Art.fairy()}</div>
           </div>
           <div class="quiz-card">
             <div class="quiz-head"><span class="world-name">${world.icon} ${t(world.name)}</span><span class="dots">${dots}</span></div>
@@ -344,7 +350,7 @@
           <h1 class="title">${t(UI.congrats)}</h1>
           <p class="subtitle">${t(UI.homeSafe)}</p>
           <div class="stars-row">${'⭐'.repeat(WORLDS.length)}</div>
-          <div class="title-chars bob">${Art.zulaikha()}${Art.creature()}</div>
+          <div class="title-chars bob">${Art.zulaikha()}${Art.creatureFront()}<span class="fairy-float">${Art.fairy()}</span></div>
           <div class="btn-row"><button class="big-btn" data-act="again">↺ ${t(UI.playAgain)}</button></div>
         </div>
       </section>`;

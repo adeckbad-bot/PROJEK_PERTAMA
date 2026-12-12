@@ -2,17 +2,18 @@
 
 An educational story game for children aged 4–6, in **Bahasa Melayu and English**.
 
-Zulaikha has saved a mysterious creature in a faraway magical world. Now she must travel
-back home through five magical places. At each place the child answers 3 easy questions,
-and every correct answer moves Zulaikha closer to home.
+Based on the series **"Zulaikha: The Journey Between Worlds"**. After her adventures with the
+Mystery Creature and the Blue Fairy (Pari-Pari Biru), Zulaikha travels back home through the
+places from the series. At each place the child answers 3 easy questions, and every correct
+answer moves Zulaikha closer to home.
 
 | Place | What the child learns |
 |---|---|
-| 🍄 Hutan Cendawan / Mushroom Forest | Counting 1–5 |
-| 🌈 Sungai Pelangi / Rainbow River | Colours |
-| ⛰️ Gunung Bentuk / Shape Mountain | Shapes |
-| 🌻 Taman Huruf / Letter Garden | First letter of a word |
-| ⭐ Jambatan Bintang / Star Bridge | Simple adding (up to 5) |
+| 🌬️ Pulau Angin | Counting 1–5 |
+| 🗺️ Kampung Langit / Sky Village | Shapes (the ancient map) |
+| 🌉 Dunia Pulau Terapung / Floating Island World | Adding up to 5 (rebuild the bridge) |
+| 🌳 Pokok Purba / The Ancient Tree | First letter of a word (the engraving) |
+| 🦋 Hutan Ajaib / The Enchanted Forest | Colours (lights for the golden butterfly and Lumi) |
 | 🏠 Rumah / Home | Happy ending! |
 
 ## Features
@@ -29,13 +30,14 @@ Open `index.html` in a web browser (Chrome, Safari or Edge).
 
 ## How to change the story
 All the words are in **`js/story.js`**:
-- `CREATURE_NAME` — the mysterious creature's name (currently "Lumi").
+- `CREATURE` — the creature's name (it has no name in the series yet, so it is "Makhluk Misteri").
 - `PROLOGUE` — the opening story.
 - `WORLDS` — each place: its name, story lines and question type.
 - `EPILOGUE` — the ending at home.
 
-To use your own pictures of Zulaikha and the creature (for example from your Google Flow
-series), put them in an `images` folder and set the paths in `IMAGES` at the top of `js/art.js`.
+The Blue Fairy and the creature pictures in `images/` are cut out from the series character sheets.
+Zulaikha is drawn in her series outfit. To use a picture of Zulaikha from the series instead,
+put it in `images/` and set its path in `IMAGES` at the top of `js/art.js`.
 
 ## Files
 - `index.html` — the page

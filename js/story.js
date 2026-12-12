@@ -1,12 +1,19 @@
 // =====================================================================
-//  STORY AND QUIZ CONTENT
-//  Change the words here to match your Zulaikha series.
+//  STORY AND QUIZ CONTENT — based on the series
+//  "Zulaikha: The Journey Between Worlds" (episodes 1–9).
+//  Change the words here to match the series.
 //  Every text has two versions: ms = Bahasa Melayu, en = English.
-//  {Z} becomes Zulaikha's name and {C} becomes the creature's name.
+//  {Z} = Zulaikha, {C} = the creature, {F} = the Blue Fairy.
 // =====================================================================
 
 const HERO_NAME = 'Zulaikha';
-const CREATURE_NAME = 'Lumi';   // <- change to your creature's name from the series
+
+// The creature has no name in the series yet. When you choose one,
+// write it in both places below (for example ms: 'Comot', en: 'Comot').
+const CREATURE = { ms: 'Makhluk Misteri', en: 'the Mystery Creature' };
+const CREATURE_TAG = { ms: 'Makhluk Misteri', en: 'Mystery Creature' };
+const FAIRY = { ms: 'Pari-Pari Biru', en: 'the Blue Fairy' };
+const FAIRY_TAG = { ms: 'Pari-Pari Biru', en: 'Blue Fairy' };
 
 const UI = {
   title:    { ms: 'Zulaikha Pulang ke Rumah', en: "Zulaikha's Journey Home" },
@@ -18,7 +25,7 @@ const UI = {
   playAgain:{ ms: 'Main Lagi', en: 'Play Again' },
   mapHint:  { ms: 'Tekan tempat yang bersinar untuk teruskan perjalanan!', en: 'Tap the shining place to continue the journey!' },
   mapHome:  { ms: 'Tekan rumah untuk pulang!', en: 'Tap the house to go home!' },
-  start:    { ms: 'Dunia Ajaib', en: 'Magic World' },
+  start:    { ms: 'Mula', en: 'Start' },
   home:     { ms: 'Rumah', en: 'Home' },
   congrats: { ms: 'Tahniah!', en: 'Congratulations!' },
   homeSafe: { ms: '{Z} selamat sampai di rumah!', en: '{Z} is safely home!' },
@@ -34,77 +41,78 @@ const UI = {
   ],
 };
 
-// who: 'narrator', 'hero' (Zulaikha) or 'creature'
+// who: 'narrator', 'hero' (Zulaikha) or 'fairy' (the Blue Fairy).
+// The creature does not speak, as in the series: it shows its feelings instead.
 const PROLOGUE = [
-  { who: 'narrator', ms: '{Z} telah pergi ke sebuah dunia ajaib yang sangat jauh.', en: '{Z} travelled to a magical world, very far away.' },
-  { who: 'narrator', ms: 'Di sana, {Z} berjaya menyelamatkan {C}, makhluk misteri yang comel.', en: 'There, {Z} saved {C}, a cute and mysterious creature.' },
-  { who: 'creature', ms: 'Terima kasih, {Z}! Sekarang saya akan tolong awak pulang ke rumah.', en: 'Thank you, {Z}! Now I will help you get back home.' },
-  { who: 'hero', ms: 'Tapi jalan pulang sangat jauh. Kita perlu melalui lima tempat ajaib.', en: 'But the way home is very far. We must pass through five magical places.' },
+  { who: 'narrator', ms: '{Z} telah mengembara jauh, melalui dunia-dunia ajaib yang bersambung.', en: '{Z} has travelled far, through a chain of connected magical worlds.' },
+  { who: 'narrator', ms: 'Bersama {C} dan {F}, {Z} sudah melalui banyak cabaran.', en: 'Together with {C} and {F}, {Z} has faced many challenges.' },
+  { who: 'hero', ms: 'Saya rindu rumah. Boleh kita pulang sekarang?', en: 'I miss home. Can we go back now?' },
+  { who: 'fairy', ms: 'Boleh! Tapi kita mesti kembali melalui lima tempat ajaib. Setiap tempat ada cabarannya.', en: 'Yes! But we must go back through five magical places. Each place has a challenge.' },
   { who: 'narrator', ms: 'Jawab soalan dengan betul untuk membantu {Z} pulang. Jom!', en: "Answer the questions correctly to help {Z} get home. Let's go!" },
 ];
 
 const WORLDS = [
   {
-    id: 'forest', icon: '🍄', bg: 'bg-forest',
-    name: { ms: 'Hutan Cendawan', en: 'Mushroom Forest' },
-    decor: [['🌳', 4, 30, 6], ['🍄', 18, 72, 3], ['🌳', 82, 26, 7], ['🍄', 88, 74, 3.5], ['🦋', 70, 12, 2.5], ['🌿', 50, 82, 3]],
-    quiz: { type: 'count', items: ['mushroom', 'butterfly', 'ladybird', 'flower'] },
+    id: 'pulau-angin', icon: '🌬️', bg: 'bg-angin',
+    name: { ms: 'Pulau Angin', en: 'Pulau Angin (Wind Island)' },
+    decor: [['☁️', 4, 8, 5], ['🏝️', 80, 20, 5], ['🌸', 10, 78, 3], ['☁️', 62, 4, 4], ['🪁', 90, 64, 3], ['🌼', 86, 84, 2.5]],
+    quiz: { type: 'count', items: ['cloud', 'flower', 'kite', 'bird'] },
     intro: [
-      { who: 'narrator', ms: 'Tempat pertama: Hutan Cendawan!', en: 'First stop: the Mushroom Forest!' },
-      { who: 'creature', ms: 'Cendawan ajaib menutup jalan. Kita perlu mengira dengan betul untuk membukanya!', en: 'Magic mushrooms are blocking the path. We must count correctly to open it!' },
+      { who: 'narrator', ms: 'Tempat pertama: Pulau Angin! Semuanya cantik seperti lukisan.', en: 'First stop: Pulau Angin! Everything looks like a painting.' },
+      { who: 'fairy', ms: 'Angin di sini sangat kuat. Kira dengan betul supaya kincir angin membawa kita ke hadapan!', en: 'The wind here is very strong. Count correctly so the windmills can carry us forward!' },
     ],
-    outro: [{ who: 'hero', ms: 'Jalan sudah terbuka! Terima kasih, kawan!', en: 'The path is open! Thank you, friend!' }],
+    outro: [{ who: 'hero', ms: 'Kincir angin berpusing! Kita boleh teruskan perjalanan!', en: 'The windmills are turning! We can keep going!' }],
   },
   {
-    id: 'river', icon: '🌈', bg: 'bg-river',
-    name: { ms: 'Sungai Pelangi', en: 'Rainbow River' },
-    decor: [['🌈', 70, 6, 6], ['🐟', 20, 78, 2.5], ['🌊', 45, 84, 3], ['🐸', 86, 72, 3], ['☁️', 10, 10, 4]],
-    quiz: { type: 'color' },
+    id: 'sky-village', icon: '🗺️', bg: 'bg-village',
+    name: { ms: 'Kampung Langit', en: 'Sky Village' },
+    decor: [['🏘️', 4, 22, 5], ['☁️', 40, 4, 4], ['🏡', 84, 24, 4], ['☁️', 88, 6, 3], ['🌿', 12, 82, 3], ['🕊️', 66, 14, 2.5]],
+    quiz: { type: 'shape', visual: 'map' },
     intro: [
-      { who: 'narrator', ms: 'Tempat kedua: Sungai Pelangi!', en: 'Second stop: the Rainbow River!' },
-      { who: 'creature', ms: 'Untuk menyeberang, kita mesti pijak batu yang warnanya betul.', en: 'To cross, we must step on the stones with the right colour.' },
+      { who: 'narrator', ms: 'Tempat kedua: Kampung Langit, tempat peta purba disimpan.', en: 'Second stop: the Sky Village, where the ancient map is kept.' },
+      { who: 'fairy', ms: 'Peta purba akan menunjukkan jalan pulang. Tapi ia perlukan bentuk yang betul untuk bercahaya!', en: 'The ancient map will show the way home. But it needs the right shapes to glow!' },
     ],
-    outro: [{ who: 'hero', ms: 'Kita sudah menyeberang sungai! Hebatnya!', en: 'We crossed the river! Amazing!' }],
+    outro: [{ who: 'hero', ms: 'Peta itu bercahaya! Sekarang kita tahu jalan pulang!', en: 'The map is glowing! Now we know the way home!' }],
   },
   {
-    id: 'mountain', icon: '⛰️', bg: 'bg-mountain',
-    name: { ms: 'Gunung Bentuk', en: 'Shape Mountain' },
-    decor: [['🏔️', 6, 20, 7], ['⛰️', 80, 22, 7], ['☁️', 40, 6, 4], ['🪨', 88, 78, 3], ['🦅', 60, 14, 2.5]],
-    quiz: { type: 'shape' },
+    id: 'floating-islands', icon: '🌉', bg: 'bg-islands',
+    name: { ms: 'Dunia Pulau Terapung', en: 'Floating Island World' },
+    decor: [['🏞️', 6, 18, 5], ['🏰', 82, 10, 4], ['☁️', 44, 6, 4], ['🏝️', 88, 64, 4], ['🌊', 8, 80, 3]],
+    quiz: { type: 'add', items: ['rock', 'star'] },
     intro: [
-      { who: 'narrator', ms: 'Tempat ketiga: Gunung Bentuk!', en: 'Third stop: Shape Mountain!' },
-      { who: 'creature', ms: 'Pintu gunung berkunci. Cari bentuk yang betul untuk membukanya!', en: 'The mountain doors are locked. Find the right shape to open them!' },
+      { who: 'narrator', ms: 'Tempat ketiga: Dunia Pulau Terapung. Di sinilah jambatan batu dahulu runtuh!', en: 'Third stop: the Floating Island World. This is where the stone bridge fell down!' },
+      { who: 'fairy', ms: 'Kita perlu membina semula jambatan itu. Tambah batu dengan betul!', en: 'We need to build the bridge again. Add the stones correctly!' },
     ],
-    outro: [{ who: 'hero', ms: 'Semua pintu terbuka! Kita sudah lalu gunung!', en: "All the doors are open! We're through the mountain!" }],
+    outro: [{ who: 'hero', ms: 'Jambatan sudah kuat semula. Terima kasih, kawan-kawan!', en: 'The bridge is strong again. Thank you, friends!' }],
   },
   {
-    id: 'garden', icon: '🌻', bg: 'bg-garden',
-    name: { ms: 'Taman Huruf', en: 'Letter Garden' },
-    decor: [['🌻', 6, 70, 4], ['🌷', 18, 80, 3], ['🌼', 84, 74, 3.5], ['🐝', 76, 14, 2.5], ['🌸', 92, 30, 3], ['🌺', 4, 24, 3]],
+    id: 'ancient-tree', icon: '🌳', bg: 'bg-tree',
+    name: { ms: 'Pokok Purba', en: 'The Ancient Tree' },
+    decor: [['🌳', 4, 16, 7], ['🍃', 20, 80, 2.5], ['🌲', 84, 18, 6], ['✨', 60, 10, 2.5], ['🍄', 90, 80, 2.5]],
     quiz: { type: 'letter' },
     intro: [
-      { who: 'narrator', ms: 'Tempat keempat: Taman Huruf!', en: 'Fourth stop: the Letter Garden!' },
-      { who: 'creature', ms: 'Angin kuat telah menerbangkan huruf-huruf. Tolong cari huruf yang hilang!', en: 'A strong wind blew the letters away. Help find the missing letters!' },
+      { who: 'narrator', ms: 'Tempat keempat: Pokok Purba dan Hutan Tersembunyi.', en: 'Fourth stop: the Ancient Tree and the Hidden Forest.' },
+      { who: 'fairy', ms: 'Ukiran rahsia pada pokok ini kehilangan huruf. Tolong cari huruf yang hilang!', en: 'The secret engraving on this tree has lost its letters. Help find the missing letters!' },
     ],
-    outro: [{ who: 'hero', ms: 'Taman ini cantik semula! Rumah sudah dekat!', en: 'The garden is beautiful again! Home is close now!' }],
+    outro: [{ who: 'hero', ms: 'Simbol emas bercahaya! Laluan rahsia sudah terbuka!', en: 'The golden symbol is glowing! The secret path is open!' }],
   },
   {
-    id: 'bridge', icon: '⭐', bg: 'bg-bridge',
-    name: { ms: 'Jambatan Bintang', en: 'Star Bridge' },
-    decor: [['🌙', 82, 8, 5], ['✨', 12, 14, 3], ['⭐', 30, 8, 2], ['✨', 64, 20, 2], ['⭐', 92, 60, 2.5], ['🌟', 6, 70, 3]],
-    quiz: { type: 'add', items: ['star', 'moon', 'apple', 'fish'] },
+    id: 'enchanted-forest', icon: '🦋', bg: 'bg-forest',
+    name: { ms: 'Hutan Ajaib', en: 'The Enchanted Forest' },
+    decor: [['🌳', 4, 26, 6], ['🦋', 70, 10, 2.5], ['🌳', 84, 24, 7], ['🍄', 18, 78, 3], ['🌸', 88, 78, 2.5], ['✨', 40, 8, 2]],
+    quiz: { type: 'color' },
     intro: [
-      { who: 'narrator', ms: 'Tempat terakhir: Jambatan Bintang!', en: 'Last stop: the Star Bridge!' },
-      { who: 'creature', ms: 'Jambatan ini dibina daripada bintang. Tambah dengan betul untuk menyiapkannya!', en: 'This bridge is made of stars. Add correctly to finish building it!' },
+      { who: 'narrator', ms: 'Tempat terakhir: Hutan Ajaib, tempat pengembaraan {Z} bermula.', en: "Last stop: the Enchanted Forest, where {Z}'s adventure began." },
+      { who: 'fairy', ms: 'Rama-rama emas dan Lumi perlukan cahaya untuk menerangi jalan pulang. Pilih cahaya yang betul!', en: 'The golden butterfly and Lumi need light to show the way home. Choose the right light!' },
     ],
-    outro: [{ who: 'hero', ms: 'Jambatan sudah siap! Saya nampak rumah saya!', en: 'The bridge is finished! I can see my home!' }],
+    outro: [{ who: 'hero', ms: 'Hutan terang semula! Saya nampak rumah saya!', en: 'The forest is bright again! I can see my home!' }],
   },
 ];
 
 const EPILOGUE = [
   { who: 'narrator', ms: 'Akhirnya, {Z} sampai di rumah!', en: 'At last, {Z} arrived home!' },
   { who: 'narrator', ms: 'Keluarganya sangat gembira dan memeluknya erat-erat.', en: "{Z}'s family was so happy and gave {Z} a big hug." },
-  { who: 'creature', ms: 'Selamat tinggal, {Z}! Saya akan datang melawat lagi!', en: 'Goodbye, {Z}! I will come and visit again!' },
+  { who: 'fairy', ms: 'Selamat tinggal, {Z}! Awak sangat berani dan baik hati.', en: 'Goodbye, {Z}! You are so brave and kind.' },
   { who: 'hero', ms: 'Terima kasih kerana menolong saya pulang. Awak memang hebat!', en: 'Thank you for helping me get home. You are amazing!' },
 ];
 
@@ -113,14 +121,12 @@ const EPILOGUE = [
 // ---------------------------------------------------------------------
 
 const ITEMS = {
-  mushroom:  { e: '🍄', ms: 'cendawan',  en: 'mushrooms' },
-  butterfly: { e: '🦋', ms: 'rama-rama', en: 'butterflies' },
-  ladybird:  { e: '🐞', ms: 'kumbang',   en: 'ladybirds' },
-  flower:    { e: '🌸', ms: 'bunga',     en: 'flowers' },
-  star:      { e: '⭐', ms: 'bintang',   en: 'stars' },
-  moon:      { e: '🌙', ms: 'bulan',     en: 'moons' },
-  apple:     { e: '🍎', ms: 'epal',      en: 'apples' },
-  fish:      { e: '🐟', ms: 'ikan',      en: 'fish' },
+  cloud:  { e: '☁️', ms: 'awan',          en: 'clouds' },
+  flower: { e: '🌸', ms: 'bunga',         en: 'flowers' },
+  kite:   { e: '🪁', ms: 'layang-layang', en: 'kites' },
+  bird:   { e: '🐦', ms: 'burung',        en: 'birds' },
+  rock:   { e: '🪨', ms: 'batu',          en: 'stones' },
+  star:   { e: '⭐', ms: 'bintang',       en: 'stars' },
 };
 
 const COLORS = [
@@ -195,12 +201,12 @@ const QUIZ = {
   color() {
     const opts = shuffle([...COLORS]).slice(0, 3);
     const target = pick(opts);
-    const choices = opts.map(c => ({ html: `<span class="stone" style="--c:${c.hex}"></span>`, correct: c === target }));
+    const choices = opts.map(c => ({ html: `<span class="orb" style="--c:${c.hex}"></span>`, correct: c === target }));
     const pill = lang => `<span class="pill" style="--c:${target.hex}">${target[lang]}</span>`;
     return {
       key: `color-${target.id}`,
-      ms: { say: `Tekan batu warna ${target.ms}.`, html: `Tekan batu warna ${pill('ms')}`, visual: '', choices },
-      en: { say: `Tap the ${target.en} stone.`, html: `Tap the ${pill('en')} stone`, visual: '', choices },
+      ms: { say: `Tekan cahaya warna ${target.ms}.`, html: `Tekan cahaya warna ${pill('ms')}`, visual: '', choices },
+      en: { say: `Tap the ${target.en} light.`, html: `Tap the ${pill('en')} light`, visual: '', choices },
     };
   },
 
@@ -209,11 +215,11 @@ const QUIZ = {
     const target = pick(opts);
     const colors = shuffle(['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#9b59b6']);
     const choices = opts.map((s, i) => ({ html: Art.shape(s.id, colors[i]), correct: s === target }));
-    const visual = `<div class="door">${Art.shape(target.id, '#4a3b2a', 'keyhole')}</div>`;
+    const visual = `<div class="map-slot">${Art.shape(target.id, '#7a5230', 'keyhole')}</div>`;
     return {
       key: `shape-${target.id}`,
-      ms: { say: `Cari bentuk ${target.ms} untuk buka pintu.`, html: `Cari bentuk <b>${target.ms}</b> untuk buka pintu`, visual, choices },
-      en: { say: `Find the ${target.en} to open the door.`, html: `Find the <b>${target.en}</b> to open the door`, visual, choices },
+      ms: { say: `Cari bentuk ${target.ms} untuk peta.`, html: `Cari bentuk <b>${target.ms}</b> untuk peta`, visual, choices },
+      en: { say: `Find the ${target.en} for the map.`, html: `Find the <b>${target.en}</b> for the map`, visual, choices },
     };
   },
 
@@ -226,7 +232,7 @@ const QUIZ = {
       const others = shuffle(LETTERS.split('').filter(l => l !== answer)).slice(0, 2);
       const letters = [answer, ...others];
       const choices = order.map(i => ({ html: `<span class="letter">${letters[i]}</span>`, correct: i === 0 }));
-      const visual = `<div class="big-emoji">${w.e}</div><div class="word"><span class="blank">?</span>${word.slice(1)}</div>`;
+      const visual = `<div class="big-emoji">${w.e}</div><div class="word engraving"><span class="blank">?</span>${word.slice(1)}</div>`;
       const say = lang === 'ms' ? `${word}. ${word} bermula dengan huruf apa?` : `${word}. Which letter does ${word} start with?`;
       return { say, html: say.split('. ').slice(1).join('. '), visual, choices };
     };
