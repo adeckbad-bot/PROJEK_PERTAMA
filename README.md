@@ -58,3 +58,9 @@ assets/fonts     font tambahan
 assets/music     muzik latar
 projects/        satu folder untuk setiap produk
 ```
+
+## Auto-post (Metricool)
+
+1. Copy `accounts.example.toml` to `accounts.toml` and fill in one account per Metricool brand (brand_id, networks, posting times).
+2. In each product's `config.toml`, set `[posting] akaun = "<account name>"` and `link = "<affiliate link>"`.
+3. `python -m autoedit queue` → posting schedule. After that, Claude uploads and schedules by following [POSTING.md](POSTING.md).
