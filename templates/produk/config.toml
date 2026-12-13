@@ -46,3 +46,7 @@ Produk ni buat semua kerja untuk kau.
 Dah ramai beli, rating pun tinggi.
 Link aku letak dekat beg kuning.
 """
+
+[posting]
+akaun = ""      # nama akaun dalam accounts.toml, cth "badrul2243"
+link  = ""      # link affiliate (dimasukkan dalam caption Threads)

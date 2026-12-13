@@ -33,6 +33,7 @@ DEFAULTS = {
         "crf": 20,
     },
     "caption": {"teks": "", "hashtags": [], "disclosure": "#affiliate #komisyen"},
+    "posting": {"akaun": "", "link": ""},
 }
 
 
@@ -50,6 +51,7 @@ class ProjectConfig:
     suara: dict
     video: dict
     caption: dict
+    posting: dict
     variasi: list[Variant] = field(default_factory=list)
 
     @property
@@ -106,5 +108,6 @@ def load(project_dir: str | Path) -> ProjectConfig:
         suara=_merge(DEFAULTS["suara"], data.get("suara")),
         video=_merge(DEFAULTS["video"], data.get("video")),
         caption=_merge(DEFAULTS["caption"], data.get("caption")),
+        posting=_merge(DEFAULTS["posting"], data.get("posting")),
         variasi=variants,
     )

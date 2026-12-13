@@ -8,3 +8,5 @@ projects/*/clips/
 projects/*/voice_*
 assets/music/*
 !assets/music/.gitkeep
+posting/queue.json
+projects/test-demo/

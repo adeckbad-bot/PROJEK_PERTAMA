@@ -2,6 +2,9 @@
   python -m autoedit new <nama-produk>          buat folder produk dari template
   python -m autoedit render <folder> [-v v1 v2]  render satu produk
   python -m autoedit render-all [--dir projects] render semua produk
+  python -m autoedit queue [--start YYYY-MM-DD]  susun jadual posting -> posting/queue.json
+  python -m autoedit payload <id> --media-url U  JSON 'info' untuk Metricool
+  python -m autoedit mark <id> --metricool-id N  rekod post dalam posting/ledger.json
 """
 from __future__ import annotations
 
@@ -30,7 +33,42 @@ def main(argv=None) -> int:
     p_all = sub.add_parser("render-all", help="render semua folder produk")
     p_all.add_argument("--dir", default="projects")
 
+    p_q = sub.add_parser("queue", help="susun jadual posting")
+    p_q.add_argument("--dir", default="projects")
+    p_q.add_argument("--start", help="tarikh mula (YYYY-MM-DD)")
+
+    p_p = sub.add_parser("payload", help="cetak JSON info Metricool")
+    p_p.add_argument("id")
+    p_p.add_argument("--media-url", default="")
+    p_p.add_argument("--draft", action="store_true")
+
+    p_m = sub.add_parser("mark", help="rekod post yang sudah dijadualkan")
+    p_m.add_argument("id")
+    p_m.add_argument("--metricool-id", required=True)
+    p_m.add_argument("--media-url", default="")
+    p_m.add_argument("--draft", action="store_true")
+
     a = ap.parse_args(argv)
+
+    if a.cmd in ("queue", "payload", "mark"):
+        import json
+        from datetime import date
+        from . import post
+        try:
+            if a.cmd == "queue":
+                q = post.build_queue(Path(a.dir), date.fromisoformat(a.start) if a.start else None)
+                for e in q:
+                    print(f"{e['date'][:16]}  {e['account']:<16} {e['id']}" + (f"  !! {e['warning']}" if e.get("warning") else ""))
+                print(f"{len(q)} post dalam {post.QUEUE.relative_to(post.REPO)}")
+            elif a.cmd == "payload":
+                print(json.dumps(post.payload(post.get_entry(a.id), a.media_url, a.draft), ensure_ascii=False))
+            else:
+                r = post.mark(a.id, a.metricool_id, a.media_url, a.draft)
+                print(f"direkod: {r['id']} -> {r['account']} @ {r['date']}")
+        except Exception as e:
+            print(f"!! {e}")
+            return 1
+        return 0
 
     if a.cmd == "new":
         dst = Path(a.dir) / a.nama
