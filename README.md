@@ -59,6 +59,18 @@ assets/music     muzik latar
 projects/        satu folder untuk setiap produk
 ```
 
+## Script factory
+
+Fill in the product facts in `[produk]` (pain points, benefits, proof). Then:
+
+```bash
+python -m autoedit brief projects/<product> -n 8     # brief -> Claude writes the scripts as JSON
+python -m autoedit add-scripts projects/<product> scripts.json
+```
+
+Every script is checked before it's saved: medical, income or guaranteed-result claims, fake scarcity, emoji, length (20–45s), and duplicate hooks.
+Full steps are in [SCRIPTS.md](SCRIPTS.md).
+
 ## Auto-post (Metricool)
 
 1. Copy `accounts.example.toml` to `accounts.toml` and fill in one account per Metricool brand (brand_id, networks, posting times).

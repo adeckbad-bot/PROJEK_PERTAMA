@@ -5,6 +5,12 @@ nama  = "Nama Produk"
 harga = "RM29.90 SAHAJA"            # kosongkan untuk tak papar harga
 cta   = "Tekan beg kuning sekarang"  # elak emoji, font video tak sokong
 
+# Fakta untuk script factory. Claude HANYA guna fakta ni, jadi isi yang betul sahaja.
+sasaran   = "Ibu bekerja umur 25-40"
+masalah   = ["Selalu lupa minum air", "Botol biasa bocor dalam beg"]
+kelebihan = ["2 liter, ada penanda masa", "Penutup kalis bocor", "Bebas BPA"]
+bukti     = ["10k+ terjual di TikTok Shop", "Rating 4.8"]
+
 [suara]
 voice_id = ""                         # ID suara ElevenLabs (atau letak voice_v1.mp3 sendiri)
 model_id = "eleven_multilingual_v2"   # sokong Bahasa Melayu
@@ -22,30 +28,10 @@ teks       = ""                               # kosong = guna hook
 hashtags   = ["#fyp", "#tiktokshopmalaysia", "#barangviral"]
 disclosure = "#affiliate #komisyen"
 
-# Formula: Hook 2s -> masalah -> produk solusi -> bukti/demo -> CTA
-# Teks dalam [kurungan] tak dibaca oleh suara (nota untuk diri sendiri).
-
-[[variasi]]
-id   = "v1"
-hook = "Jangan beli sebelum tengok ni"
-skrip = """
-Jangan beli sebelum tengok ni.
-[masalah] Selalu rasa X? Aku pun sama.
-[solusi] Sejak guna produk ni, masalah tu settle.
-[bukti] Tengok ni, senang je nak guna.
-Harga pun bawah tiga puluh ringgit. Tekan beg kuning sekarang sebelum stok habis.
-"""
-
-[[variasi]]
-id   = "v2"
-hook = "Benda ni patut viral lagi"
-skrip = """
-Benda ni patut viral lagi.
-Kau tahu tak ada cara lebih senang nak buat X?
-Produk ni buat semua kerja untuk kau.
-Dah ramai beli, rating pun tinggi.
-Link aku letak dekat beg kuning.
-"""
+# Skrip: jangan tulis di sini. Isi fakta produk di atas, kemudian:
+#   python -m autoedit brief <folder>      -> Claude tulis skrip (JSON)
+#   python -m autoedit add-scripts <folder> skrip.json
+# Skrip yang lulus semakan disimpan dalam skrip.toml (boleh edit tangan).
 
 [posting]
 akaun = ""      # nama akaun dalam accounts.toml, cth "badrul2243"

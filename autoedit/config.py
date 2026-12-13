@@ -6,7 +6,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 DEFAULTS = {
-    "produk": {"nama": "", "harga": "", "cta": "Tekan beg kuning sekarang"},
+    "produk": {"nama": "", "harga": "", "cta": "Tekan beg kuning sekarang",
+               "sasaran": "", "masalah": [], "kelebihan": [], "bukti": []},
     "suara": {
         "voice_id": "",
         "model_id": "eleven_multilingual_v2",
@@ -90,14 +91,19 @@ def load(project_dir: str | Path) -> ProjectConfig:
         raise FileNotFoundError(f"Tiada config.toml dalam {root}")
     data = tomllib.loads(cfg_path.read_text(encoding="utf-8"))
 
+    raw = list(data.get("variasi", []))
+    skrip_path = root / "skrip.toml"   # written by the script factory
+    if skrip_path.exists():
+        raw += tomllib.loads(skrip_path.read_text(encoding="utf-8")).get("variasi", [])
+
     variants = []
-    for i, v in enumerate(data.get("variasi", []), start=1):
+    for i, v in enumerate(raw, start=1):
         skrip = (v.get("skrip") or "").strip()
         if not skrip:
             raise ValueError(f"Variasi #{i} tiada 'skrip'")
         variants.append(Variant(id=str(v.get("id") or f"v{i}"), hook=v.get("hook", ""), skrip=skrip))
     if not variants:
-        raise ValueError("config.toml perlu sekurang-kurangnya satu [[variasi]]")
+        raise ValueError("Tiada skrip. Jana dulu: python -m autoedit brief <folder> (lihat SCRIPTS.md)")
     ids = [v.id for v in variants]
     if len(set(ids)) != len(ids):
         raise ValueError(f"ID variasi berulang: {ids}")
