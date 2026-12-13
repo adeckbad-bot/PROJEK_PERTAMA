@@ -1,0 +1,48 @@
+# ===== Satu folder = satu produk. Satu [[variasi]] = satu video. =====
+
+[produk]
+nama  = "Nama Produk"
+harga = "RM29.90 SAHAJA"            # kosongkan untuk tak papar harga
+cta   = "Tekan beg kuning sekarang"  # elak emoji, font video tak sokong
+
+[suara]
+voice_id = ""                         # ID suara ElevenLabs (atau letak voice_v1.mp3 sendiri)
+model_id = "eleven_multilingual_v2"   # sokong Bahasa Melayu
+speed    = 1.05
+
+[video]
+cut_every     = 2.2     # saat setiap potongan klip
+music         = ""      # cth "assets/music/upbeat.mp3" (guna muzik berlesen / bebas royalti)
+music_volume  = 0.18
+words_per_caption = 3
+label_ai      = "Kandungan dijana AI"   # disclosure AI; TikTok juga ada toggle "AI-generated" masa upload
+
+[caption]
+teks       = ""                               # kosong = guna hook
+hashtags   = ["#fyp", "#tiktokshopmalaysia", "#barangviral"]
+disclosure = "#affiliate #komisyen"
+
+# Formula: Hook 2s -> masalah -> produk solusi -> bukti/demo -> CTA
+# Teks dalam [kurungan] tak dibaca oleh suara (nota untuk diri sendiri).
+
+[[variasi]]
+id   = "v1"
+hook = "Jangan beli sebelum tengok ni"
+skrip = """
+Jangan beli sebelum tengok ni.
+[masalah] Selalu rasa X? Aku pun sama.
+[solusi] Sejak guna produk ni, masalah tu settle.
+[bukti] Tengok ni, senang je nak guna.
+Harga pun bawah tiga puluh ringgit. Tekan beg kuning sekarang sebelum stok habis.
+"""
+
+[[variasi]]
+id   = "v2"
+hook = "Benda ni patut viral lagi"
+skrip = """
+Benda ni patut viral lagi.
+Kau tahu tak ada cara lebih senang nak buat X?
+Produk ni buat semua kerja untuk kau.
+Dah ramai beli, rating pun tinggi.
+Link aku letak dekat beg kuning.
+"""
