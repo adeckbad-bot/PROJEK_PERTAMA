@@ -1,0 +1,38 @@
+# ===== Satu folder = satu produk. Satu [[variasi]] = satu video. =====
+
+[produk]
+nama  = "Nama Produk"
+harga = "RM29.90 SAHAJA"            # kosongkan untuk tak papar harga
+cta   = "Tekan beg kuning sekarang"  # elak emoji, font video tak sokong
+
+# Fakta untuk script factory. Claude HANYA guna fakta ni, jadi isi yang betul sahaja.
+sasaran   = "Ibu bekerja umur 25-40"
+masalah   = ["Selalu lupa minum air", "Botol biasa bocor dalam beg"]
+kelebihan = ["2 liter, ada penanda masa", "Penutup kalis bocor", "Bebas BPA"]
+bukti     = ["10k+ terjual di TikTok Shop", "Rating 4.8"]
+
+[suara]
+voice_id = ""                         # ID suara ElevenLabs (atau letak voice_v1.mp3 sendiri)
+model_id = "eleven_multilingual_v2"   # sokong Bahasa Melayu
+speed    = 1.05
+
+[video]
+cut_every     = 2.2     # saat setiap potongan klip
+music         = ""      # cth "assets/music/upbeat.mp3" (guna muzik berlesen / bebas royalti)
+music_volume  = 0.18
+words_per_caption = 3
+label_ai      = "Kandungan dijana AI"   # disclosure AI; TikTok juga ada toggle "AI-generated" masa upload
+
+[caption]
+teks       = ""                               # kosong = guna hook
+hashtags   = ["#fyp", "#tiktokshopmalaysia", "#barangviral"]
+disclosure = "#affiliate #komisyen"
+
+# Skrip: jangan tulis di sini. Isi fakta produk di atas, kemudian:
+#   python -m autoedit brief <folder>      -> Claude tulis skrip (JSON)
+#   python -m autoedit add-scripts <folder> skrip.json
+# Skrip yang lulus semakan disimpan dalam skrip.toml (boleh edit tangan).
+
+[posting]
+akaun = ""      # nama akaun dalam accounts.toml, cth "badrul2243"
+link  = ""      # link affiliate (dimasukkan dalam caption Threads)

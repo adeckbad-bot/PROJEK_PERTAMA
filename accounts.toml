@@ -1,0 +1,6 @@
+timezone = "Asia/Kuala_Lumpur"
+
+[akaun.badrul2243]
+brand_id = "8726667"
+networks = ["threads"]
+slots    = ["12:40", "20:40"]

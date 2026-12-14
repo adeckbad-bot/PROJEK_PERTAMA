@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+# hasil render & cache (besar) - jangan commit
+projects/*/build/
+projects/*/output/
+projects/*/clips/
+projects/*/voice_*
+assets/music/*
+!assets/music/.gitkeep
+posting/queue.json
+projects/test-demo/

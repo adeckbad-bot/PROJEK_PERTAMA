@@ -1,0 +1,10 @@
+# Senarai akaun untuk auto-post. Salin ke accounts.toml.
+# Satu akaun = satu brand dalam Metricool (setiap brand ada satu akaun Threads/TikTok/FB).
+# brand_id: dapatkan dari Metricool (Claude boleh semak guna getBrandSettings).
+
+timezone = "Asia/Kuala_Lumpur"
+
+[akaun.contoh_niche_dapur]
+brand_id = "0000000"
+networks = ["threads"]            # threads, tiktok, facebook, instagram
+slots    = ["11:45", "20:15"]     # masa post setiap hari (jarakkan, jangan sama dengan akaun lain)
