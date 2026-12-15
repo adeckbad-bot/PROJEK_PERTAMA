@@ -21,6 +21,7 @@ const UI = {
   continue: { ms: 'Sambung', en: 'Continue' },
   restart:  { ms: 'Mula Semula', en: 'Start Again' },
   next:     { ms: 'Seterusnya', en: 'Next' },
+  replay:   { ms: 'Tonton lagi', en: 'Watch again' },
   playAgain:{ ms: 'Main Lagi', en: 'Play Again' },
   mapHint:  { ms: 'Tekan tempat yang bersinar untuk teruskan perjalanan!', en: 'Tap the shining place to continue the journey!' },
   mapHome:  { ms: 'Tekan rumah untuk pulang!', en: 'Tap the house to go home!' },
@@ -43,12 +44,19 @@ const UI = {
 // who: 'narrator', 'hero' (Zulaikha) or 'fairy' (the Blue Fairy).
 // Gebu does not speak, as in the series: it shows its feelings instead.
 // style (on each place): which look Zulaikha has there, like the episode's style.
+// clip: the video clip for that line (see SKRIP_VIDEO.md). It only plays once its
+// name is in VIDEOS_READY below; until then the drawn scene is shown instead.
+
+// Video clips that are in the "videos" folder and ready to play.
+const VIDEOS_READY = [
+  '01-pembukaan-1',
+];
+
 const PROLOGUE = [
-  { who: 'narrator', ms: '{Z} telah mengembara jauh, melalui dunia-dunia ajaib yang bersambung.', en: '{Z} has travelled far, through a chain of connected magical worlds.' },
-  { who: 'narrator', ms: 'Bersama {C} dan {F}, {Z} sudah melalui banyak cabaran.', en: 'Together with {C} and {F}, {Z} has faced many challenges.' },
-  { who: 'hero', ms: 'Saya rindu rumah. Boleh kita pulang sekarang?', en: 'I miss home. Can we go back now?' },
-  { who: 'fairy', ms: 'Boleh! Tapi kita mesti kembali melalui lima tempat ajaib. Setiap tempat ada cabarannya.', en: 'Yes! But we must go back through five magical places. Each place has a challenge.' },
-  { who: 'narrator', ms: 'Jawab soalan dengan betul untuk membantu {Z} pulang. Jom!', en: "Answer the questions correctly to help {Z} get home. Let's go!" },
+  { clip: '01-pembukaan-1', who: 'narrator', ms: '{Z} telah mengembara jauh, melalui dunia-dunia ajaib yang bersambung.', en: '{Z} has travelled far, through a chain of connected magical worlds.' },
+  { clip: '01-pembukaan-2', who: 'hero', ms: 'Saya rindu rumah... Boleh kita pulang sekarang?', en: 'I miss home... Can we go back now?' },
+  { clip: '01-pembukaan-3', who: 'fairy', ms: 'Boleh! Tapi kita mesti melalui lima tempat ajaib. Setiap tempat ada cabarannya.', en: 'Yes! But we must pass through five magical places. Each place has a challenge.' },
+  { clip: '01-pembukaan-4', who: 'fairy', ms: 'Kawan-kawan, mahu tolong {Z} pulang? Jom!', en: "Friends, will you help {Z} get home? Let's go!" },
 ];
 
 const WORLDS = [
@@ -58,8 +66,9 @@ const WORLDS = [
     decor: [['☁️', 4, 8, 5], ['🏝️', 80, 20, 5], ['🌸', 10, 78, 3], ['☁️', 62, 4, 4], ['🪁', 90, 64, 3], ['🌼', 86, 84, 2.5]],
     quiz: { type: 'count', items: ['cloud', 'flower', 'kite', 'bird'] },
     intro: [
-      { who: 'narrator', ms: 'Tempat pertama: Pulau Angin! Semuanya cantik seperti lukisan.', en: 'First stop: Pulau Angin! Everything looks like a painting.' },
-      { who: 'fairy', ms: 'Angin di sini sangat kuat. Kira dengan betul supaya kincir angin membawa kita ke hadapan!', en: 'The wind here is very strong. Count correctly so the windmills can carry us forward!' },
+      { clip: '02-pulau-angin-1', who: 'hero', ms: 'Cantiknya! Macam lukisan!', en: 'So beautiful! Like a painting!' },
+      { clip: '02-pulau-angin-2', who: 'fairy', ms: 'Alamak! Kincir angin sudah berhenti. Kita tak boleh teruskan perjalanan.', en: "Oh no! The windmills have stopped. We can't continue our journey." },
+      { clip: '02-pulau-angin-3', who: 'fairy', ms: 'Kalau kita kira dengan betul, kincir angin akan berpusing semula. Tolong kami kira, ya!', en: 'If we count correctly, the windmills will turn again. Please help us count!' },
     ],
     outro: [{ who: 'hero', ms: 'Kincir angin berpusing! Kita boleh teruskan perjalanan!', en: 'The windmills are turning! We can keep going!' }],
   },
@@ -69,8 +78,9 @@ const WORLDS = [
     decor: [['🏘️', 4, 22, 5], ['☁️', 40, 4, 4], ['🏡', 84, 24, 4], ['☁️', 88, 6, 3], ['🌿', 12, 82, 3], ['🕊️', 66, 14, 2.5]],
     quiz: { type: 'shape', visual: 'map' },
     intro: [
-      { who: 'narrator', ms: 'Tempat kedua: Kampung Langit, tempat peta purba disimpan.', en: 'Second stop: the Sky Village, where the ancient map is kept.' },
-      { who: 'fairy', ms: 'Peta purba akan menunjukkan jalan pulang. Tapi ia perlukan bentuk yang betul untuk bercahaya!', en: 'The ancient map will show the way home. But it needs the right shapes to glow!' },
+      { clip: '03-kampung-langit-1', who: 'narrator', ms: '{Z} sampai di Kampung Langit, tempat peta purba disimpan.', en: '{Z} arrives at the Sky Village, where the ancient map is kept.' },
+      { clip: '03-kampung-langit-2', who: 'fairy', ms: 'Peta ini boleh tunjukkan jalan pulang... tapi bentuk-bentuknya sudah hilang!', en: 'This map can show the way home... but its shapes are missing!' },
+      { clip: '03-kampung-langit-3', who: 'hero', ms: 'Kawan-kawan, tolong cari bentuk yang betul untuk peta ini!', en: 'Friends, please find the right shapes for this map!' },
     ],
     outro: [{ who: 'hero', ms: 'Peta itu bercahaya! Sekarang kita tahu jalan pulang!', en: 'The map is glowing! Now we know the way home!' }],
   },
@@ -80,8 +90,9 @@ const WORLDS = [
     decor: [['🏞️', 6, 18, 5], ['🏰', 82, 10, 4], ['☁️', 44, 6, 4], ['🏝️', 88, 64, 4], ['🌊', 8, 80, 3]],
     quiz: { type: 'add', items: ['rock', 'star'] },
     intro: [
-      { who: 'narrator', ms: 'Tempat ketiga: Dunia Pulau Terapung. Di sinilah jambatan batu dahulu runtuh!', en: 'Third stop: the Floating Island World. This is where the stone bridge fell down!' },
-      { who: 'fairy', ms: 'Kita perlu membina semula jambatan itu. Tambah batu dengan betul!', en: 'We need to build the bridge again. Add the stones correctly!' },
+      { clip: '04-pulau-terapung-1', who: 'hero', ms: 'Oh tidak! Inilah jambatan yang runtuh dulu!', en: 'Oh no! This is the bridge that fell down!' },
+      { clip: '04-pulau-terapung-2', who: 'fairy', ms: 'Jangan risau. Kita boleh bina semula jambatan ini dengan batu-batu ajaib.', en: "Don't worry. We can build this bridge again with magic stones." },
+      { clip: '04-pulau-terapung-3', who: 'fairy', ms: 'Tolong kami tambah batu supaya jambatan jadi kuat semula!', en: 'Help us add stones so the bridge becomes strong again!' },
     ],
     outro: [{ who: 'hero', ms: 'Jambatan sudah kuat semula. Terima kasih, kawan-kawan!', en: 'The bridge is strong again. Thank you, friends!' }],
   },
@@ -91,8 +102,9 @@ const WORLDS = [
     decor: [['🌿', 30, 84, 3], ['🍃', 20, 80, 2.5], ['🌲', 84, 18, 6], ['✨', 60, 10, 2.5], ['🍄', 90, 80, 2.5]],
     quiz: { type: 'letter' },
     intro: [
-      { who: 'narrator', ms: 'Tempat keempat: Pokok Purba dan Hutan Tersembunyi.', en: 'Fourth stop: the Ancient Tree and the Hidden Forest.' },
-      { who: 'fairy', ms: 'Ukiran rahsia pada pokok ini kehilangan huruf. Tolong cari huruf yang hilang!', en: 'The secret engraving on this tree has lost its letters. Help find the missing letters!' },
+      { clip: '05-pokok-purba-1', who: 'narrator', ms: 'Mereka kembali ke Pokok Purba, di dalam Hutan Tersembunyi.', en: 'They return to the Ancient Tree, in the Hidden Forest.' },
+      { clip: '05-pokok-purba-2', who: 'hero', ms: 'Huruf-huruf pada ukiran ini sudah hilang!', en: 'The letters on this engraving are gone!' },
+      { clip: '05-pokok-purba-3', who: 'fairy', ms: 'Tolong cari huruf yang hilang supaya laluan rahsia terbuka!', en: 'Please find the missing letters so the secret path opens!' },
     ],
     outro: [{ who: 'hero', ms: 'Simbol emas bercahaya! Laluan rahsia sudah terbuka!', en: 'The golden symbol is glowing! The secret path is open!' }],
   },
@@ -102,18 +114,20 @@ const WORLDS = [
     decor: [['🌳', 4, 26, 6], ['🦋', 70, 10, 2.5], ['🌳', 84, 24, 7], ['🍄', 18, 78, 3], ['🌸', 88, 78, 2.5], ['✨', 40, 8, 2]],
     quiz: { type: 'color' },
     intro: [
-      { who: 'narrator', ms: 'Tempat terakhir: Hutan Ajaib, tempat pengembaraan {Z} bermula.', en: "Last stop: the Enchanted Forest, where {Z}'s adventure began." },
-      { who: 'fairy', ms: 'Rama-rama emas dan Lumi perlukan cahaya untuk menerangi jalan pulang. Pilih cahaya yang betul!', en: 'The golden butterfly and Lumi need light to show the way home. Choose the right light!' },
+      { clip: '06-hutan-ajaib-1', who: 'narrator', ms: 'Inilah Hutan Ajaib, tempat pengembaraan {Z} bermula.', en: "This is the Enchanted Forest, where {Z}'s adventure began." },
+      { clip: '06-hutan-ajaib-2', who: 'hero', ms: 'Hutan ini gelap. Rama-rama emas dan Lumi perlukan cahaya!', en: 'This forest is dark. The golden butterfly and Lumi need light!' },
+      { clip: '06-hutan-ajaib-3', who: 'fairy', ms: 'Pilih cahaya warna yang betul untuk menerangi jalan pulang!', en: 'Choose the right coloured light to brighten the way home!' },
     ],
     outro: [{ who: 'hero', ms: 'Hutan terang semula! Saya nampak rumah saya!', en: 'The forest is bright again! I can see my home!' }],
   },
 ];
 
 const EPILOGUE = [
-  { who: 'narrator', ms: 'Akhirnya, {Z} sampai di rumah!', en: 'At last, {Z} arrived home!' },
-  { who: 'narrator', ms: 'Keluarganya sangat gembira dan memeluknya erat-erat.', en: "{Z}'s family was so happy and gave {Z} a big hug." },
-  { who: 'fairy', ms: 'Selamat tinggal, {Z}! Awak sangat berani dan baik hati.', en: 'Goodbye, {Z}! You are so brave and kind.' },
-  { who: 'hero', ms: 'Terima kasih kerana menolong saya pulang. Awak memang hebat!', en: 'Thank you for helping me get home. You are amazing!' },
+  { clip: '07-pulang-1', who: 'narrator', ms: 'Akhirnya, {Z} sampai di rumah!', en: 'At last, {Z} arrived home!' },
+  { clip: '07-pulang-2', who: 'narrator', ms: 'Keluarganya sangat gembira dan memeluknya erat-erat.', en: "{Z}'s family was so happy and gave {Z} a big hug." },
+  { clip: '07-pulang-3', who: 'fairy', ms: 'Selamat tinggal, {Z}! Awak sangat berani dan baik hati.', en: 'Goodbye, {Z}! You are so brave and kind.' },
+  { clip: '07-pulang-4', who: 'hero', ms: 'Terima kasih kerana menolong saya pulang. Awak memang hebat!', en: 'Thank you for helping me get home. You are amazing!' },
+  { clip: '07-pulang-5', who: 'narrator', ms: 'Tapi {C} masih mencari keluarganya... BERSAMBUNG!', en: 'But {C} is still looking for his family... TO BE CONTINUED!' },
 ];
 
 // ---------------------------------------------------------------------

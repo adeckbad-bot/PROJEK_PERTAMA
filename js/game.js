@@ -144,21 +144,33 @@
   }
 
   // ---------- STORY ----------
+  function hasVideo(line) { return !!line.clip && VIDEOS_READY.includes(line.clip) && !line.clipFailed; }
+
   function showStory(lines, bg, decorList, onDone) {
     let i = 0;
     const render = () => {
       const line = lines[i];
       const who = line.who;
       const nameTag = who === 'hero' ? HERO_NAME : who === 'fairy' ? t(FAIRY_TAG) : '';
+      const video = hasVideo(line);
+      const stage = video
+        ? `<div class="stage video-stage">
+             <div class="video-frame">
+               <video src="videos/${line.clip}.mp4" playsinline preload="auto"></video>
+               <button class="play-overlay" hidden aria-label="Main video">▶</button>
+               <button class="replay-btn" hidden>↺ ${t(UI.replay)}</button>
+             </div>
+           </div>`
+        : `<div class="stage">
+             <div class="actor fairy-actor ${who === 'fairy' ? 'talking' : 'hover'}">${Art.fairy()}</div>
+             <div class="actor ${who === 'hero' ? 'talking' : ''}">${Art.zulaikha()}</div>
+             <div class="actor creature-actor">${Art.creature()}</div>
+           </div>`;
       screen.innerHTML = `
         <section class="scene ${bg}">
           ${decor(decorList)}
-          <div class="stage">
-            <div class="actor fairy-actor ${who === 'fairy' ? 'talking' : 'hover'}">${Art.fairy()}</div>
-            <div class="actor ${who === 'hero' ? 'talking' : ''}">${Art.zulaikha()}</div>
-            <div class="actor creature-actor">${Art.creature()}</div>
-          </div>
-          <div class="bubble ${who}">
+          ${stage}
+          <div class="bubble ${who} ${video ? 'has-video' : ''}">
             ${nameTag ? `<div class="name-tag">${nameTag}</div>` : ''}
             <p>${t(line)}</p>
             <div class="bubble-foot">
@@ -167,13 +179,44 @@
             </div>
           </div>
         </section>`;
+      if (video) {
+        const v = screen.querySelector('video');
+        const replay = screen.querySelector('.replay-btn');
+        const overlay = screen.querySelector('.play-overlay');
+        v.addEventListener('ended', () => {
+          replay.hidden = false;
+          screen.querySelector('.next-btn').classList.add('ready');
+        });
+        // If the clip can't load, show the drawn scene for this line instead.
+        v.addEventListener('error', () => { line.clipFailed = true; state.render(); state.speakFn(); });
+        replay.addEventListener('click', () => { sfx.tap(); playStoryVideo(); });
+        overlay.addEventListener('click', () => playStoryVideo());
+      }
       screen.querySelector('.next-btn').addEventListener('click', () => {
         sfx.tap();
         if (i < lines.length - 1) { i++; state.render(); state.speakFn(); }
         else onDone();
       });
     };
-    setView(render, () => speak(t(lines[i]), PITCH[lines[i].who]));
+    const speakLine = () => {
+      if (hasVideo(lines[i])) playStoryVideo();
+      else speak(t(lines[i]), PITCH[lines[i].who]);
+    };
+    setView(render, speakLine);
+  }
+
+  // Plays the clip on the story screen from the start, with its own sound.
+  function playStoryVideo() {
+    const v = screen.querySelector('.video-frame video');
+    if (!v) return;
+    if (canSpeak) speechSynthesis.cancel();
+    screen.querySelector('.replay-btn').hidden = true;
+    const overlay = screen.querySelector('.play-overlay');
+    overlay.hidden = true;
+    v.currentTime = 0;
+    const p = v.play();
+    // Some browsers only play video with sound after a tap: show a big play button then.
+    if (p && p.catch) p.catch(() => { overlay.hidden = false; });
   }
 
   // ---------- MAP ----------
