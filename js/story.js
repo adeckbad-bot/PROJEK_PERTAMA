@@ -49,7 +49,8 @@ const UI = {
 
 // Video clips that are in the "videos" folder and ready to play.
 const VIDEOS_READY = [
-  '01-pembukaan-1',
+  '01-pembukaan-1', '01-pembukaan-2', '01-pembukaan-3', '01-pembukaan-4',
+  '02-pulau-angin-1', '02-pulau-angin-2', '02-pulau-angin-3',
 ];
 
 const PROLOGUE = [
