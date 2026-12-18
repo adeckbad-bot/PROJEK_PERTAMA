@@ -54,6 +54,7 @@ const VIDEOS_READY = [
   '03-kampung-langit-1', '03-kampung-langit-2', '03-kampung-langit-3',
   '04-pulau-terapung-1', '04-pulau-terapung-2', '04-pulau-terapung-3',
   '05-pokok-purba-1', '05-pokok-purba-2', '05-pokok-purba-3',
+  '06-hutan-ajaib-1', '06-hutan-ajaib-2', '06-hutan-ajaib-3',
 ];
 
 const PROLOGUE = [
