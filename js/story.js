@@ -51,6 +51,9 @@ const UI = {
 const VIDEOS_READY = [
   '01-pembukaan-1', '01-pembukaan-2', '01-pembukaan-3', '01-pembukaan-4',
   '02-pulau-angin-1', '02-pulau-angin-2', '02-pulau-angin-3',
+  '03-kampung-langit-1', '03-kampung-langit-2', '03-kampung-langit-3',
+  '04-pulau-terapung-1', '04-pulau-terapung-2', '04-pulau-terapung-3',
+  '05-pokok-purba-1', '05-pokok-purba-2', '05-pokok-purba-3',
 ];
 
 const PROLOGUE = [
