@@ -533,15 +533,22 @@ No text or subtitles on screen.
 **Klip 5 of 5 (optional, to lead into the next season)**
 ```
 3D animated family film style, soft cinematic lighting, night sky colours, 16:9 widescreen.
-Setting: a grassy hill at night under a sky full of stars, with faraway floating islands glowing
-faintly on the horizon.
+Setting: a grassy hill at night under a sky full of stars and the Milky Way, with faraway
+floating islands glowing faintly on the horizon and fireflies drifting in the grass.
 Characters: Gebu, a small cat-sized fantasy forest creature with soft grey-brown fur, cream
 cheeks and chest, very large pointed fluffy ears with pink insides, big round golden-amber eyes
-and a very long bushy tail.
-Camera: medium shot of Gebu from the side, then a slow push in on his face.
-Action: Gebu looks up at the stars, then turns towards the distant floating islands. His huge
-ears prick up as if he hears something calling him. His eyes shine with hope.
-Audio: a warm, calm female narrator says in Malay: "Tapi Gebu masih mencari keluarganya...
-BERSAMBUNG!" Mysterious, hopeful music.
+and a very long bushy tail. Gebu is an animal and never speaks: his mouth stays closed for the
+whole clip.
+Camera: begins with a side view of Gebu sitting on the hilltop, then slowly moves behind him and
+pulls back into a wide shot, so that at the end we see only his back, his big ears and his long
+tail, small against the huge starry sky and the glowing floating islands. Do not end on a
+close-up of his face.
+Action: Gebu looks up at the stars with his mouth closed. His huge ears prick up as if he hears
+something calling him from far away. He turns to face the distant floating islands, swishes his
+tail and takes a few brave steps towards them.
+Audio: voice-over only. An off-screen, warm, calm adult female narrator (the same narrator as the
+rest of the story) says the whole line in Malay, slowly, including the last word: "Tapi Gebu
+masih mencari keluarganya... BERSAMBUNG!" The word "BERSAMBUNG" is spoken by the narrator in the
+same voice, not by Gebu. Gebu makes no sound. Mysterious, hopeful music.
 No text or subtitles on screen.
 ```
