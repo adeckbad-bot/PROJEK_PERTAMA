@@ -56,10 +56,32 @@
     }
     return null;
   }
+  // Recorded voice: plays audio/ms/... when the sentence has a recording (see js/voice.js).
+  let voiceAudio = null;
+  function stopSpeech() {
+    if (voiceAudio) { voiceAudio.pause(); voiceAudio = null; }
+    if (canSpeak) speechSynthesis.cancel();
+  }
   function speak(text, pitch = 1.1) {
-    if (!canSpeak || !text) return;
+    if (!text) return;
+    stopSpeech();
+    const clean = text.replace(/<[^>]+>/g, '');
+    const file = state.lang === 'ms' && typeof VOICE_MS !== 'undefined' && VOICE_MS[clean];
+    if (file) {
+      const a = new Audio('audio/ms/' + file);
+      voiceAudio = a;
+      // If the file can't play, fall back to the device's voice.
+      // (If the browser blocks sound before the first tap, just stay quiet.)
+      a.play().catch(err => { if (voiceAudio === a && err.name === 'NotSupportedError') { voiceAudio = null; speakTTS(clean, pitch); } });
+      a.onerror = () => { if (voiceAudio === a) { voiceAudio = null; speakTTS(clean, pitch); } };
+      return;
+    }
+    speakTTS(clean, pitch);
+  }
+  function speakTTS(text, pitch) {
+    if (!canSpeak) return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, ''));
+    const u = new SpeechSynthesisUtterance(text);
     const v = findVoice(state.lang);
     if (v) u.voice = v;
     u.lang = v ? v.lang : (state.lang === 'ms' ? 'ms-MY' : 'en-GB');
@@ -209,7 +231,7 @@
   function playStoryVideo() {
     const v = screen.querySelector('.video-frame video');
     if (!v) return;
-    if (canSpeak) speechSynthesis.cancel();
+    stopSpeech();
     screen.querySelector('.replay-btn').hidden = true;
     const overlay = screen.querySelector('.play-overlay');
     overlay.hidden = true;

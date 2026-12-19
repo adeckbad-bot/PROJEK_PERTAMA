@@ -19,7 +19,8 @@ answer moves Zulaikha closer to home.
 ## Features
 - **Two languages:** tap the **BM / EN** button at any time.
 - **Reads aloud:** story and questions are spoken, so children who can't read yet can play.
-  Tap 🔊 to hear it again. (Uses the device's built-in voice. Malay voice depends on the device.)
+  Tap 🔊 to hear it again. In BM every sentence uses a recorded Malaysian voice (made with
+  ElevenLabs). English uses the device's built-in voice.
 - **No losing:** a wrong answer just says "Cuba lagi!" / "Try again!".
 - **New questions every time** you play.
 - **Saves progress** on the device, so children can continue later.
@@ -47,6 +48,12 @@ A clip only plays once its name is added to `VIDEOS_READY` in `js/story.js`; unt
 that line shows the drawn scene. The line's text is shown under the video as a subtitle in
 BM or EN, and children can tap **Tonton lagi / Watch again**.
 
+## Recorded Malay voice
+Every sentence the game reads aloud in BM has a recording in `audio/ms/`. The list of
+sentences and their files is in `js/voice.js`. If you change a sentence in `js/story.js`,
+that sentence has no recording any more and the game uses the device's own voice for it,
+until a new recording is made and added to `js/voice.js`.
+
 ## Files
 - `index.html` — the page
 - `css/style.css` — colours and layout
@@ -54,4 +61,5 @@ BM or EN, and children can tap **Tonton lagi / Watch again**.
 - `js/art.js` — drawings of the characters and shapes
 - `js/game.js` — how the game works
 - `videos/` — story video clips
+- `audio/ms/` and `js/voice.js` — recorded Malay voice
 - `SKRIP_VIDEO.md` — video scripts and Google Flow prompts
