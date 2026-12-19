@@ -174,7 +174,7 @@ button { font: inherit; cursor: pointer; border: none; }
 @keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
 
 .praise {
-  position: absolute; left: 50%; top: 10%; transform: translateX(-50%);
+  position: absolute; left: 50%; top: 10%; transform: translateX(-50%); z-index: 20;
   background: #06d6a0; color: #fff; font-weight: 800; font-size: clamp(1.6rem, 5vw, 3rem);
   padding: .3em 1em; border-radius: 2rem; box-shadow: 0 6px 0 #04a57b; pointer-events: none; white-space: nowrap;
 }
