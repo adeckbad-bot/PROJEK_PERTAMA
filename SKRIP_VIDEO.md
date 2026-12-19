@@ -461,17 +461,25 @@ music begins.
 No text or subtitles on screen.
 ```
 
-**Klip 2 of 5**
+**Klip 2 of 5** (done: this version worked well)
 ```
 3D animated family film style, soft cinematic lighting, warm golden evening light, 16:9
 widescreen.
-Setting: the front door of a cosy family home at dusk, warm light spilling out.
+Setting: the front door of a cosy family home at dusk, warm light spilling out onto the
+doorstep and the garden path, with glowing flowers and small mushrooms in the garden.
 Characters: Zulaikha, a 4-year-old Malay girl with a round face, big dark brown eyes and warm tan
 skin, wearing a navy-blue hijab with small red flower clips, a multicoloured striped long-sleeved
-top, a red skirt, white leggings and pink shoes. Her loving family at the door.
-Camera: medium shot at the doorway.
-Action: the door opens and Zulaikha's family kneels down and gives her a big, warm hug. Everyone
-is smiling with happy tears.
+top (red, yellow, white and blue stripes), a red skirt, white leggings and pink shoes. Her
+mother, a kind Malay woman in a soft lilac hijab and a long cream dress. Her father, a kind Malay
+man with short dark hair and a neat short beard, wearing a green cardigan over a grey shirt.
+Gebu, a small cat-sized fantasy forest creature with soft grey-brown fur, cream cheeks and chest,
+very large pointed fluffy ears, big golden-amber eyes and a very long bushy tail. The Blue Fairy,
+a small fairy girl with short wavy blue hair, a white flower in her hair, a blue petal dress, a
+glowing blue crystal pendant and large translucent pale-blue wings.
+Camera: medium-wide shot at the doorway, with Gebu and the fairy visible in the foreground.
+Action: the door opens and Zulaikha runs into her mother's and father's arms; they kneel down and
+give her a big, warm hug, smiling with happy tears. Gebu sits on the garden path and watches with
+a happy face, and the Blue Fairy hovers beside the door, smiling, with soft sparkles around her.
 Audio: a warm, calm female narrator says in Malay: "Keluarganya sangat gembira dan memeluknya
 erat-erat." Warm, emotional music.
 No text or subtitles on screen.
@@ -480,18 +488,22 @@ No text or subtitles on screen.
 **Klip 3 of 5**
 ```
 3D animated family film style, soft cinematic lighting, warm evening colours, 16:9 widescreen.
-Setting: the front garden of a cosy family home at dusk, with warm window light and the first
-stars in the sky.
+Setting: the front garden of the same cosy family home at dusk, with an open wooden front door,
+warm window light, glowing flowers, small mushrooms and the first stars in the sky.
 Characters: Zulaikha, a 4-year-old Malay girl with a round face, big dark brown eyes and warm tan
 skin, wearing a navy-blue hijab with small red flower clips, a multicoloured striped long-sleeved
-top, a red skirt, white leggings and pink shoes. Gebu, a small cat-sized fantasy forest creature
-with soft grey-brown fur, cream cheeks and chest, very large pointed fluffy ears, big
-golden-amber eyes and a very long bushy tail. The Blue Fairy, a small fairy girl with short wavy
-blue hair, a white flower in her hair, a blue petal dress, a glowing blue crystal pendant and
-large translucent pale-blue wings.
-Camera: medium shot.
+top (red, yellow, white and blue stripes), a red skirt, white leggings and pink shoes. Gebu, a
+small cat-sized fantasy forest creature with soft grey-brown fur, cream cheeks and chest, very
+large pointed fluffy ears, big golden-amber eyes and a very long bushy tail. The Blue Fairy, a
+small fairy girl with short wavy blue hair, a white flower in her hair, a blue petal dress, a
+glowing blue crystal pendant and large translucent pale-blue wings. In the background at the
+doorway: her mother, a kind Malay woman in a soft lilac hijab and a long cream dress, and her
+father, a kind Malay man with short dark hair and a neat short beard, wearing a green cardigan
+over a grey shirt.
+Camera: medium shot of Zulaikha, Gebu and the fairy, with the parents softly visible behind them.
 Action: Zulaikha kneels and hugs Gebu goodbye; Gebu nuzzles her cheek. The Blue Fairy hovers
-beside them and waves, with sparkles around her.
+beside them and waves, with sparkles around her. At the doorway, the mother and father stand
+together, smiling warmly and watching; the father puts his arm around the mother.
 Audio: the Blue Fairy says in Malay with a gentle, cheerful young female voice: "Selamat tinggal,
 Zulaikha! Awak sangat berani dan baik hati." Tender music.
 No text or subtitles on screen.
@@ -500,12 +512,19 @@ No text or subtitles on screen.
 **Klip 4 of 5**
 ```
 3D animated family film style, soft cinematic lighting, warm evening colours, 16:9 widescreen.
-Setting: the front garden of a cosy family home at dusk with warm window light.
+Setting: the front garden of the same cosy family home at dusk, with warm window light, glowing
+flowers and stars appearing in the sky. Far behind, tiny blue sparkles drift up into the sky
+where the Blue Fairy and Gebu have gone.
 Characters: Zulaikha, a 4-year-old Malay girl with a round face, big dark brown eyes and warm tan
 skin, wearing a navy-blue hijab with small red flower clips, a multicoloured striped long-sleeved
-top (red, yellow, white and blue stripes), a red skirt, white leggings and pink shoes.
-Camera: medium close-up of Zulaikha facing the camera. Hold the final pose for two seconds.
-Action: Zulaikha smiles brightly at the viewer and waves with both hands.
+top (red, yellow, white and blue stripes), a red skirt, white leggings and pink shoes. Standing
+right behind her: her mother, a kind Malay woman in a soft lilac hijab and a long cream dress, and
+her father, a kind Malay man with short dark hair and a neat short beard, wearing a green
+cardigan over a grey shirt.
+Camera: medium close-up of Zulaikha facing the camera, with her parents behind her. Hold the
+final pose for two seconds.
+Action: Zulaikha smiles brightly at the viewer and waves with both hands. Her mother and father
+rest their hands gently on her shoulders, smile at the viewer and wave too.
 Audio: Zulaikha says in Malay with a small, sweet child's voice: "Terima kasih kerana menolong
 saya pulang. Awak memang hebat!" Happy, celebratory music.
 No text or subtitles on screen.
