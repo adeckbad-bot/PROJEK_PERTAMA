@@ -32,6 +32,7 @@ DEFAULTS = {
         "uppercase": True,
         "label_ai": "Kandungan dijana AI",  # kosongkan untuk buang label
         "crf": 20,
+        "image_fit": "cover",   # "blur" = gambar penuh atas latar kabur (bagus untuk gambar produk segi empat)
     },
     "caption": {"teks": "", "hashtags": [], "disclosure": "#affiliate #komisyen"},
     "posting": {"akaun": "", "link": ""},

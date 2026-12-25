@@ -1,0 +1,58 @@
+# ===== Satu folder = satu produk. Satu [[variasi]] = satu video. =====
+
+[produk]
+nama  = "Soket Teleskopik Dinding (UK 3 pin)"
+harga = ""                           # kosongkan untuk tak papar harga
+cta   = "Link Shopee ada bawah ni"  # elak emoji, font video tak sokong
+
+# Fakta untuk script factory. Claude HANYA guna fakta ni, jadi isi yang betul sahaja.
+sasaran   = "Orang yang soket dinding tersorok belakang katil, sofa atau almari"
+masalah   = ["Soket dinding tersorok belakang perabot, susah nak capai", "Wayar dan charger berselirat atas meja"]
+kelebihan = ["Plug pusing 180 darjah, muat soket menegak atau melintang", "Batang teleskopik, boleh tarik dari 49cm ke 71cm", "2 soket UK 3 pin", "Port USB-C dan USB-A", "Lekat di dinding guna pita pelekat dan velcro"]
+bukti     = []
+
+[suara]
+voice_id = ""                         # ID suara ElevenLabs (atau letak voice_v1.mp3 sendiri)
+model_id = "eleven_multilingual_v2"   # sokong Bahasa Melayu
+speed    = 1.05
+
+[video]
+cut_every     = 2.2     # saat setiap potongan klip
+music         = ""      # cth "assets/music/upbeat.mp3" (guna muzik berlesen / bebas royalti)
+music_volume  = 0.18
+words_per_caption = 2
+label_ai      = "Suara dijana AI"
+image_fit     = "blur"
+font_size     = 74
+# masa (saat) setiap gambar mula, ikut timing suara
+timeline = [
+  ["before_wide.jpg", 0.0],     # hook: soket tersorok
+  ["before_left.jpg", 3.1],     # belakang katil, sofa, almari
+  ["before_right.jpg", 5.9],
+  ["before_center.jpg", 8.3],   # nak cas phone... wayar berselirat
+  ["before_wide.jpg", 12.0],    # penat kan?
+  ["img2.jpg", 15.8],           # ni solusi dia (before/after)
+  ["img7.jpg", 17.8],           # cucuk terus dekat soket dinding
+  ["img8.jpg", 21.6],           # plug pusing 180 darjah
+  ["img6.jpg", 24.4],           # menegak atau melintang
+  ["img4.jpg", 26.9],           # batang boleh tarik panjang
+  ["img9.jpg", 28.8],           # sampai paras atas katil
+  ["img3.jpg", 30.5],           # dua soket tiga pin, USB-C dan USB-A
+  ["img5.jpg", 33.0],
+  ["after.jpg", 35.6],          # lekat kat dinding, terus kemas
+  ["phone_charging.jpg", 37.1], # CTA
+]   # disclosure AI; TikTok juga ada toggle "AI-generated" masa upload
+
+[caption]
+teks       = "Soket tersorok belakang katil? Ni solusi dia."
+hashtags   = ["#fyp", "#shopeemalaysia", "#barangrumah", "#lifehack"]
+disclosure = "#affiliate #komisyen"
+
+# Skrip: jangan tulis di sini. Isi fakta produk di atas, kemudian:
+#   python -m autoedit brief <folder>      -> Claude tulis skrip (JSON)
+#   python -m autoedit add-scripts <folder> skrip.json
+# Skrip yang lulus semakan disimpan dalam skrip.toml (boleh edit tangan).
+
+[posting]
+akaun = "badrul2243"      # nama akaun dalam accounts.toml, cth "badrul2243"
+link  = "https://s.shopee.com.my/9fNVh3syah"      # link affiliate (dimasukkan dalam caption Threads)

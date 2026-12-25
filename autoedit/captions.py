@@ -53,7 +53,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,{font},{fs},{WHITE},{WHITE},{BLACK},{SHADOW},-1,0,0,0,100,100,0,0,1,7,3,2,90,150,{int(H * 0.30)},1
+Style: Sub,{font},{fs},{WHITE},{WHITE},{BLACK},{SHADOW},-1,0,0,0,100,100,0,0,1,7,3,2,90,150,{int(H * (0.22 if v.get("image_fit") == "blur" else 0.30))},1
 Style: Hook,{font},{int(fs * 0.9)},{BLACK},{BLACK},{WHITE},{WHITE},-1,0,0,0,100,100,0,0,3,18,0,8,90,150,{int(H * 0.14)},1
 Style: Price,{font},{int(fs * 0.85)},{WHITE},{WHITE},{RED},{RED},-1,0,0,0,100,100,0,0,3,16,0,8,90,150,{int(H * 0.14)},1
 Style: CTA,{font},{int(fs * 0.95)},{BLACK},{BLACK},{YELLOW},{YELLOW},-1,0,0,0,100,100,0,0,3,22,0,5,90,150,0,1
@@ -74,9 +74,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     # --- captions: groups of N words, active word highlighted yellow + pop
     n = max(int(v["words_per_caption"]), 1)
     ws = [dict(w, w=(w["w"].upper() if upper else w["w"])) for w in words]
-    for g in range(0, len(ws), n):
-        chunk = ws[g:g + n]
-        chunk_end = ws[g + n]["start"] if g + n < len(ws) else chunk[-1]["end"] + 0.25
+    # group up to n words, but never across a sentence end
+    groups, cur = [], []
+    for w in ws:
+        cur.append(w)
+        if len(cur) == n or w["w"].rstrip("\"')").endswith((".", "?", "!")):
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    flat_starts = [g[0]["start"] for g in groups[1:]] + [None]
+    for chunk, nxt in zip(groups, flat_starts):
+        chunk_end = nxt if nxt is not None else chunk[-1]["end"] + 0.25
         for i, w in enumerate(chunk):
             start = w["start"]
             end = chunk[i + 1]["start"] if i + 1 < len(chunk) else chunk_end
