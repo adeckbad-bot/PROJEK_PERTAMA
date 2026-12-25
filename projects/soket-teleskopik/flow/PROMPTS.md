@@ -9,33 +9,55 @@ Generate 2 takes of each and keep the best one. Reject a take if hands, faces or
 
 ---
 
-## 1. `flow_01_masalah.mp4` (0–8s, hook + problem)
-**Mode:** Text to Video
+## Clips 1–2: starting frames first (Nano Banana 3 in Flow)
 
-The story: **the wall socket is low, near the floor, hidden behind furniture, and the plug can't reach it.**
-Keep the camera static, show the furniture and the gap behind it, and make sure the hand clearly doesn't reach.
-Pick one furniture version. Each one can also be its own video with its own hook (see the note at the bottom).
+For each clip: **(1)** make the image in Flow with **Nano Banana 3, 9:16** →
+**(2)** paste it to Claude to check (UK 3-pin socket, natural hands, no text) →
+**(3)** Frames to Video with that image and the motion prompt below.
 
-**A. Bed (matches the current hook "Soket tersorok belakang katil?")**
+Socket wording used everywhere: *white UK-style three-pin (BS 1363) wall socket with a rocker switch*,
+so it never comes out as an American or Chinese socket.
+
+## 1. `flow_01_masalah.mp4` (0–8s, hook + problem): pick A, B or C
+
+### A. Bed
+**Image prompt (Nano Banana 3, 9:16):**
 ```
-Vertical 9:16 video. Static camera, side view of a wooden bed pushed tight against a bedroom wall. A white British-style three-pin wall socket with a switch sits low on the wall near the floor, hidden behind the headboard, barely visible in the dark gap. A man kneels on the mattress, leans over the top of the headboard and reaches one arm straight down into the narrow gap holding a white phone charger plug. His hand stops far above the socket and cannot reach it. He pulls his arm back up. Dim warm bedside lamp light, photorealistic, natural hands. No text, no captions, no logos.
+Photorealistic vertical 9:16 photo inside a Malaysian bedroom at night. Side view of a wooden bed pushed tight against a plain light-grey wall. Low on the wall near the floor, deep in the narrow dark gap behind the headboard, a white UK-style three-pin (BS 1363) wall socket with a rocker switch is partly visible. A young Malaysian man in a plain grey t-shirt kneels on the mattress and leans over the top of the headboard, one arm reaching straight down into the gap holding a white phone charger plug; his hand is still clearly far above the socket. Warm dim bedside lamp light, realistic textures, natural hands with five fingers, the socket and the gap clearly readable in the lower half of the frame. No text, no logos, no watermark.
+```
+**Motion prompt (Frames to Video):**
+```
+The man pushes his arm a little further down into the gap, straining, but the plug still cannot reach the low socket. He gives up and pulls his arm back up with a small, natural annoyed sigh. Static camera. Keep the room, the bed and the socket exactly as they are. No text.
 ```
 
-**B. Sofa**
+### B. Sofa
+**Image prompt (Nano Banana 3, 9:16):**
 ```
-Vertical 9:16 video. Static camera, side view of a fabric sofa pushed against a living room wall. A white British-style three-pin wall socket with a switch sits low on the wall near the floor, hidden behind the sofa. A hand reaches over the sofa backrest and down into the narrow gap behind it holding a white phone charger plug, feeling blindly for the socket. The hand cannot reach it and slowly pulls back out. Soft evening light, photorealistic, natural hands. No text, no captions, no logos.
+Photorealistic vertical 9:16 photo of a Malaysian living room in the evening. Side view of a fabric sofa pushed against a plain beige wall. Low on the wall near the floor, hidden in the narrow gap behind the sofa, a white UK-style three-pin (BS 1363) wall socket with a rocker switch is partly visible. A hand and forearm reach over the sofa backrest and down into the gap holding a white phone charger plug; the hand is still well above the socket. Soft warm evening light, realistic textures, natural hand with five fingers, the gap and the socket clearly readable in the lower half of the frame. No text, no logos, no watermark.
+```
+**Motion prompt (Frames to Video):**
+```
+The hand feels around blindly behind the sofa, the plug brushing against the wall but never reaching the socket, then slowly pulls back out over the backrest. Static camera. Keep the sofa, the wall and the socket exactly as they are. No text.
 ```
 
-**C. Cabinet / TV console**
+### C. TV cabinet
+**Image prompt (Nano Banana 3, 9:16):**
 ```
-Vertical 9:16 video. Static camera, low angle, side view of a heavy wooden TV cabinet pushed against a living room wall. A white British-style three-pin wall socket with a switch sits low on the wall near the floor, hidden behind the cabinet. A hand tries to squeeze a white charger plug into the narrow gap between the cabinet and the wall. The plug gets stuck in the gap and cannot reach the socket. The hand pulls back. Soft daylight, photorealistic, natural hands. No text, no captions, no logos.
+Photorealistic vertical 9:16 photo of a Malaysian living room in daylight. Low-angle side view of a heavy wooden TV cabinet pushed against a plain white wall. Low on the wall near the floor, hidden behind the cabinet, a white UK-style three-pin (BS 1363) wall socket with a rocker switch is partly visible through the very narrow gap. A hand holds a white charger plug at the opening of the gap, trying to squeeze it in. Soft natural daylight, realistic textures, natural hand with five fingers, the gap and the socket clearly readable in the frame. No text, no logos, no watermark, no screen content.
+```
+**Motion prompt (Frames to Video):**
+```
+The hand pushes the plug into the narrow gap; it gets stuck between the cabinet and the wall and cannot reach the socket. The hand wiggles it twice, then pulls it back out. Static camera. Keep the cabinet, the wall and the socket exactly as they are. No text.
 ```
 
 ## 2. `flow_02_wayar.mp4` (10–16s, messy cables)
-**Mode:** Text to Video
-
+**Image prompt (Nano Banana 3, 9:16):**
 ```
-Vertical 9:16 video. Close-up of a cluttered bedside table covered in tangled white charging cables, several phone chargers and adapters plugged into a crowded power strip. A hand digs through the knot of cables looking for the right charger and pulls one out, dragging the others with it. Soft evening lamp light, slightly desaturated, realistic, slow top-down camera drift. No text, no captions, no logos, no brand names.
+Photorealistic vertical 9:16 close-up photo of a cluttered wooden bedside table in a Malaysian bedroom in the evening. A messy knot of tangled white and black charging cables, three phone chargers and adapters, and a crowded white UK three-pin power strip with every outlet used. A phone lies half-buried in the cables. Soft warm lamp light, realistic textures, slightly desaturated colours, shot from slightly above. No text, no logos, no brand names, no watermark.
+```
+**Motion prompt (Frames to Video):**
+```
+A hand enters the frame and digs through the tangled cables, pulls one charger out, and the other cables get dragged along with it. Slow, slight camera drift. Keep everything else exactly as it is. No text.
 ```
 
 ## 3. `flow_03_kemas.mp4` (36–40s, the tidy result + CTA)
