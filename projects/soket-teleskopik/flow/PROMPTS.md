@@ -5,15 +5,25 @@ Download each one, rename it exactly as shown, and put it in `projects/soket-tel
 The next `python -m autoedit render projects/soket-teleskopik` switches to the Flow clips automatically.
 
 Generate 2 takes of each and keep the best one. Reject a take if hands, faces or the socket look distorted.
+**Download at 720p (original) or 1080p (upscaled).** A 360p download looks blurry once it's stretched to full screen.
 
 ---
 
 ## 1. `flow_01_masalah.mp4` (0–8s, hook + problem)
-**Mode:** Text to Video
+**Mode:** Text to Video. Try option A first.
 
+**Option A: close-up (recommended, more reliable).** No face, so there's no overacting, and the socket is the focus.
 ```
-Vertical 9:16 video. A young Malaysian man in a t-shirt kneels on a bedroom floor at night and stretches his arm into the narrow gap behind a heavy wooden bed frame, trying to reach a wall socket hidden behind it. He holds a phone and a white charging cable in his other hand and sighs in frustration. Warm dim bedside lamp light, realistic home setting, handheld camera, slight push-in. Photorealistic, natural movement. No text, no captions, no logos.
+Vertical 9:16 video. Static camera at floor level, looking into the narrow dark gap between the side of a wooden bed frame and a bedroom wall. A white British-style three-pin wall socket with a switch is mounted low on the wall, deep inside the gap behind the bed. A man's arm reaches into the gap from the right side of the frame, holding a white phone charger plug, and stretches toward the socket. The plug stops a few centimetres short and cannot reach the socket. His fingers strain for a moment, then the arm slowly pulls back out of the gap. Dim warm lamp light, a little dust on the floor, photorealistic, natural hand anatomy. No text, no captions, no logos.
 ```
+
+**Option B: wide shot with the person.**
+```
+Vertical 9:16 video. Static camera beside the bed, looking along the gap between the wooden headboard and the bedroom wall. A young Malaysian man in a plain grey t-shirt lies on his stomach on the bed and hangs one arm down into the gap behind the headboard, holding a white phone charger, trying to reach a white three-pin wall socket low on the wall behind the bed. He cannot reach it. He lifts his head and looks mildly annoyed, a small natural sigh, not exaggerated. Warm dim bedside lamp light, photorealistic. No text, no captions, no logos.
+```
+
+Why the first version failed: it asked for too many actions at once (kneel, stretch, hold phone, sigh), so Veo dropped
+"behind the bed", left the socket out, and overacted the emotion. Keep each clip to **one action, a fixed camera, and the key object in view**.
 
 ## 2. `flow_02_wayar.mp4` (10–16s, messy cables)
 **Mode:** Text to Video
