@@ -1,6 +1,6 @@
 # Flow prompts: Soket Teleskopik
 
-Make 3 clips in Google Flow. Settings for all of them: **9:16 (portrait)**, **8 seconds**, **Fast** mode (cheaper on credits).
+Make 4 clips in Google Flow. Settings for all of them: **9:16 (portrait)**, **8 seconds**, **Fast** mode (cheaper on credits).
 Download each one, rename it exactly as shown, and put it in `projects/soket-teleskopik/clips/`.
 The next `python -m autoedit render projects/soket-teleskopik` switches to the Flow clips automatically.
 
@@ -10,20 +10,26 @@ Generate 2 takes of each and keep the best one. Reject a take if hands, faces or
 ---
 
 ## 1. `flow_01_masalah.mp4` (0–8s, hook + problem)
-**Mode:** Text to Video. Try option A first.
+**Mode:** Text to Video
 
-**Option A: close-up (recommended, more reliable).** No face, so there's no overacting, and the socket is the focus.
+The story: **the wall socket is low, near the floor, hidden behind furniture, and the plug can't reach it.**
+Keep the camera static, show the furniture and the gap behind it, and make sure the hand clearly doesn't reach.
+Pick one furniture version. Each one can also be its own video with its own hook (see the note at the bottom).
+
+**A. Bed (matches the current hook "Soket tersorok belakang katil?")**
 ```
-Vertical 9:16 video. Static camera at floor level, looking into the narrow dark gap between the side of a wooden bed frame and a bedroom wall. A white British-style three-pin wall socket with a switch is mounted low on the wall, deep inside the gap behind the bed. A man's arm reaches into the gap from the right side of the frame, holding a white phone charger plug, and stretches toward the socket. The plug stops a few centimetres short and cannot reach the socket. His fingers strain for a moment, then the arm slowly pulls back out of the gap. Dim warm lamp light, a little dust on the floor, photorealistic, natural hand anatomy. No text, no captions, no logos.
+Vertical 9:16 video. Static camera, side view of a wooden bed pushed tight against a bedroom wall. A white British-style three-pin wall socket with a switch sits low on the wall near the floor, hidden behind the headboard, barely visible in the dark gap. A man kneels on the mattress, leans over the top of the headboard and reaches one arm straight down into the narrow gap holding a white phone charger plug. His hand stops far above the socket and cannot reach it. He pulls his arm back up. Dim warm bedside lamp light, photorealistic, natural hands. No text, no captions, no logos.
 ```
 
-**Option B: wide shot with the person.**
+**B. Sofa**
 ```
-Vertical 9:16 video. Static camera beside the bed, looking along the gap between the wooden headboard and the bedroom wall. A young Malaysian man in a plain grey t-shirt lies on his stomach on the bed and hangs one arm down into the gap behind the headboard, holding a white phone charger, trying to reach a white three-pin wall socket low on the wall behind the bed. He cannot reach it. He lifts his head and looks mildly annoyed, a small natural sigh, not exaggerated. Warm dim bedside lamp light, photorealistic. No text, no captions, no logos.
+Vertical 9:16 video. Static camera, side view of a fabric sofa pushed against a living room wall. A white British-style three-pin wall socket with a switch sits low on the wall near the floor, hidden behind the sofa. A hand reaches over the sofa backrest and down into the narrow gap behind it holding a white phone charger plug, feeling blindly for the socket. The hand cannot reach it and slowly pulls back out. Soft evening light, photorealistic, natural hands. No text, no captions, no logos.
 ```
 
-Why the first version failed: it asked for too many actions at once (kneel, stretch, hold phone, sigh), so Veo dropped
-"behind the bed", left the socket out, and overacted the emotion. Keep each clip to **one action, a fixed camera, and the key object in view**.
+**C. Cabinet / TV console**
+```
+Vertical 9:16 video. Static camera, low angle, side view of a heavy wooden TV cabinet pushed against a living room wall. A white British-style three-pin wall socket with a switch sits low on the wall near the floor, hidden behind the cabinet. A hand tries to squeeze a white charger plug into the narrow gap between the cabinet and the wall. The plug gets stuck in the gap and cannot reach the socket. The hand pulls back. Soft daylight, photorealistic, natural hands. No text, no captions, no logos.
+```
 
 ## 2. `flow_02_wayar.mp4` (10–16s, messy cables)
 **Mode:** Text to Video
@@ -39,9 +45,24 @@ Vertical 9:16 video. Close-up of a cluttered bedside table covered in tangled wh
 Slow, smooth camera push-in toward the white wall-mounted socket strip. The phone on the desk lights up as it charges, soft afternoon sunlight moves gently across the wall. Calm, tidy, cosy room. Keep the socket strip, cables, tablet and desk exactly as they are, do not change their shape. Photorealistic. No text, no logos.
 ```
 
+## 4. `flow_04_atas_katil.mp4` (28–30s, "sampai paras atas katil")
+**Mode:** Frames to Video. Upload **`flow/frame_atas_katil.jpg`** as the starting frame.
+
+```
+Slow, smooth camera push-in toward the white socket strip mounted on the wall above the bedside table, next to the headboard. Gentle morning sunlight slowly brightens the wall. Calm, tidy bedroom. Keep the socket strip, the bedside table, the lamp and the headboard exactly as they are, do not change their shape or add anything. Photorealistic. No text, no logos.
+```
+
 ---
 
 ## Rules
 - Clips 1–2 must not show the product. The real product only appears in the real photos.
-- Clip 3 is only allowed to move the camera and the light. If Veo changes the socket's shape or adds sockets, reject that take.
+- Clips 3 and 4 are only allowed to move the camera and the light. If Veo changes the socket's shape or adds sockets, reject that take.
 - Veo's own audio is removed automatically, so it doesn't matter what it sounds like.
+
+## More videos from the same clips
+Each furniture version of clip 1 can become its own video. Same voice structure, new hook:
+- A (bed): "Soket tersorok belakang katil?"
+- B (sofa): "Soket tersorok belakang sofa?"
+- C (cabinet): "Soket tersorok belakang kabinet TV?"
+
+Clips 2–4 and the product photos are shared, so each extra video only needs one new Flow clip.

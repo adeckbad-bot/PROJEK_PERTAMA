@@ -44,15 +44,15 @@ timeline = [
 ]
 # Dipakai automatik bila SEMUA klip Flow ada dalam clips/ (lihat flow/PROMPTS.md).
 timeline_flow = [
-  ["flow_01_masalah.mp4", 0.0],  # Flow: lelaki capai soket belakang katil
+  ["flow_01_masalah.mp4", 0.0],  # Flow: soket rendah tersorok belakang perabot, plug tak sampai
   ["before_center.jpg", 8.0],    # nak cas phone pun kena merangkak
   ["flow_02_wayar.mp4", 10.2],   # Flow: wayar berselirat atas meja
   ["img2.jpg", 15.8],            # ni solusi dia (before/after)
   ["img7.jpg", 17.8],
   ["img8.jpg", 21.6],
   ["img6.jpg", 24.4],
-  ["img4.jpg", 26.9],
-  ["img9.jpg", 28.8],
+  ["img4.jpg", 26.9],            # batang boleh tarik panjang (gambar sebenar)
+  ["flow_04_atas_katil.mp4", 28.0],  # Flow (Frames to Video): soket di paras atas katil
   ["img3.jpg", 30.5],
   ["img5.jpg", 33.0],
   ["flow_03_kemas.mp4", 35.6],   # Flow (Frames to Video): bilik kemas, phone cas
