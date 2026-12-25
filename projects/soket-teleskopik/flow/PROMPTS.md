@@ -37,17 +37,20 @@ Photorealistic vertical 9:16 photo of a Malaysian living room in the evening. Si
 ```
 **Motion prompt (Frames to Video):**
 ```
-The hand feels around blindly behind the sofa, the plug brushing against the wall but never reaching the socket, then slowly pulls back out over the backrest. Static camera. Keep the sofa, the wall and the socket exactly as they are. No text.
+The hand stretches further down along the narrow gap beside the sofa toward the low wall socket, fingers straining, but the sofa arm stops the arm from going any lower and the plug stays far above the socket. The hand gives up and lifts back up. Static camera. Keep the sofa, the wall and the socket exactly as they are. No text.
 ```
 
 ### C. TV cabinet
+The first try failed: the socket was fully reachable beside the cabinet, so there was no problem to show,
+and the plug's pins were in the wrong layout. This version hides the socket behind the cabinet, so it physically can't fit.
+
 **Image prompt (Nano Banana 3, 9:16):**
 ```
-Photorealistic vertical 9:16 photo of a Malaysian living room in daylight. Low-angle side view of a heavy wooden TV cabinet pushed against a plain white wall. Low on the wall near the floor, hidden behind the cabinet, a white UK-style three-pin (BS 1363) wall socket with a rocker switch is partly visible through the very narrow gap. A hand holds a white charger plug at the opening of the gap, trying to squeeze it in. Soft natural daylight, realistic textures, natural hand with five fingers, the gap and the socket clearly readable in the frame. No text, no logos, no watermark, no screen content.
+Photorealistic vertical 9:16 photo of a Malaysian living room in daylight. Close side view where a heavy dark wooden TV cabinet stands flush against a plain white wall, leaving a gap only two centimetres wide. A white UK-style three-pin (BS 1363) wall socket with a rocker switch is mounted low on the wall directly BEHIND the cabinet; only a thin sliver of the socket plate is visible through the narrow gap, most of it is covered by the cabinet. A hand holds a white UK three-pin charger plug at the opening of the gap; the plug is clearly much wider than the gap and cannot fit in. Correct UK plug: one vertical earth pin on top and two horizontal flat pins below. Soft natural daylight, realistic textures, natural hand with five fingers. No text, no logos, no watermark.
 ```
 **Motion prompt (Frames to Video):**
 ```
-The hand pushes the plug into the narrow gap; it gets stuck between the cabinet and the wall and cannot reach the socket. The hand wiggles it twice, then pulls it back out. Static camera. Keep the cabinet, the wall and the socket exactly as they are. No text.
+The hand tries to push the plug into the narrow gap behind the cabinet, but the plug bumps against the cabinet edge and cannot fit. The hand tries once more at a different angle, then gives up and pulls the plug away. Static camera. Keep the cabinet flush against the wall and the socket hidden behind it, exactly as they are. No text.
 ```
 
 ## 2. `flow_02_wayar.mp4` (10–16s, messy cables)
