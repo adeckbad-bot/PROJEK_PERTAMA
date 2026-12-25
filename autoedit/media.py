@@ -70,7 +70,8 @@ def render_segment(src: Path, start: float, length: float, out: Path, v: dict, z
               f":d={frames}:s={w}x{h}:fps={fps}")
         run(["ffmpeg", "-y", "-loop", "1", "-i", str(src), "-t", f"{length:.3f}", "-vf", vf, *enc, str(out)])
     else:
-        vf = f"{_cover(w, h)},fps={fps}"
+        # tpad: if the clip runs out before the slot ends, hold its last frame
+        vf = f"{_cover(w, h)},fps={fps},tpad=stop_mode=clone:stop_duration={length + 1:.2f}"
         run(["ffmpeg", "-y", "-ss", f"{start:.3f}", "-i", str(src), "-t", f"{length:.3f}", "-vf", vf, *enc, str(out)])
 
 
@@ -83,6 +84,14 @@ def build_sequence(clips: list[Path], total: float, v: dict, work: Path, log=pri
     if not clips:
         raise RuntimeError("Tiada klip dalam folder clips/ (mp4/mov/jpg/png)")
     work.mkdir(parents=True, exist_ok=True)
+    names = {c.name for c in clips}
+    if v.get("timeline_flow"):
+        need = [str(n) for n, _ in v["timeline_flow"]]
+        missing = sorted(set(need) - names)
+        if not missing:
+            log("  guna timeline_flow (klip video Flow)")
+            return _timeline_sequence(clips, total, dict(v, timeline=v["timeline_flow"]), work, log)
+        log(f"  timeline_flow belum lengkap (tiada: {', '.join(missing)}), guna timeline gambar")
     if v.get("timeline"):
         return _timeline_sequence(clips, total, v, work, log)
     lengths = {c: (duration(c) if c.suffix.lower() in VIDEO_EXT else 1e9) for c in clips}

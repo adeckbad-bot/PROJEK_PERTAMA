@@ -21,7 +21,7 @@ cut_every     = 2.2     # saat setiap potongan klip
 music         = ""      # cth "assets/music/upbeat.mp3" (guna muzik berlesen / bebas royalti)
 music_volume  = 0.18
 words_per_caption = 2
-label_ai      = "Suara dijana AI"
+label_ai      = "Kandungan dijana AI"
 image_fit     = "blur"
 font_size     = 74
 # masa (saat) setiap gambar mula, ikut timing suara
@@ -41,6 +41,21 @@ timeline = [
   ["img5.jpg", 33.0],
   ["after.jpg", 35.6],          # lekat kat dinding, terus kemas
   ["phone_charging.jpg", 37.1], # CTA
+]
+# Dipakai automatik bila SEMUA klip Flow ada dalam clips/ (lihat flow/PROMPTS.md).
+timeline_flow = [
+  ["flow_01_masalah.mp4", 0.0],  # Flow: lelaki capai soket belakang katil
+  ["before_center.jpg", 8.0],    # nak cas phone pun kena merangkak
+  ["flow_02_wayar.mp4", 10.2],   # Flow: wayar berselirat atas meja
+  ["img2.jpg", 15.8],            # ni solusi dia (before/after)
+  ["img7.jpg", 17.8],
+  ["img8.jpg", 21.6],
+  ["img6.jpg", 24.4],
+  ["img4.jpg", 26.9],
+  ["img9.jpg", 28.8],
+  ["img3.jpg", 30.5],
+  ["img5.jpg", 33.0],
+  ["flow_03_kemas.mp4", 35.6],   # Flow (Frames to Video): bilik kemas, phone cas
 ]   # disclosure AI; TikTok juga ada toggle "AI-generated" masa upload
 
 [caption]
