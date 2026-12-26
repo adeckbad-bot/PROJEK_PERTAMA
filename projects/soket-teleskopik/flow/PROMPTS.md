@@ -60,7 +60,7 @@ Photorealistic vertical 9:16 close-up photo of a cluttered wooden bedside table 
 ```
 **Motion prompt (Frames to Video):**
 ```
-A hand enters the frame and digs through the tangled cables, pulls one charger out, and the other cables get dragged along with it. Slow, slight camera drift. Keep everything else exactly as it is. No text.
+A hand enters the frame from the bottom and grabs the white cable plugged into the phone, pulls it up, and the whole knot of black and white cables gets dragged along with it, sliding over the phone. The hand stops, the cables still tangled. Slow, slight camera drift. Keep the power strip, the chargers, the table and everything else exactly as they are. No text.
 ```
 
 ## 3. `flow_03_kemas.mp4` (36–40s, the tidy result + CTA)
