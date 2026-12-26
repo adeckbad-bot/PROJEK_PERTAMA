@@ -30,7 +30,7 @@ Photorealistic vertical 9:16 photo inside a Malaysian bedroom at night. Side vie
 The man pushes his arm a little further down into the gap, straining, but the plug still cannot reach the low socket. He gives up and pulls his arm back up with a small, natural annoyed sigh. Static camera. Keep the room, the bed and the socket exactly as they are. No text.
 ```
 
-### B. Sofa
+### B. Sofa (dropped: in both takes the hand could reach the socket)
 **Image prompt (Nano Banana 3, 9:16):**
 ```
 Photorealistic vertical 9:16 photo of a Malaysian living room in the evening. Side view of a fabric sofa pushed against a plain beige wall. Low on the wall near the floor, hidden in the narrow gap behind the sofa, a white UK-style three-pin (BS 1363) wall socket with a rocker switch is partly visible. A hand and forearm reach over the sofa backrest and down into the gap holding a white phone charger plug; the hand is still well above the socket. Soft warm evening light, realistic textures, natural hand with five fingers, the gap and the socket clearly readable in the lower half of the frame. No text, no logos, no watermark.
@@ -44,17 +44,18 @@ Old motion prompt (do not use):
 The hand stretches further down along the narrow gap beside the sofa toward the low wall socket, fingers straining, but the sofa arm stops the arm from going any lower and the plug stays far above the socket. The hand gives up and lifts back up. Static camera. Keep the sofa, the wall and the socket exactly as they are. No text.
 ```
 
-### C. TV cabinet
-The first try failed: the socket was fully reachable beside the cabinet, so there was no problem to show,
-and the plug's pins were in the wrong layout. This version hides the socket behind the cabinet, so it physically can't fit.
+### C. TV cabinet (v3: top-down view, hand only)
+Earlier tries failed because the socket was out in the open, and Veo kept "finishing" the reach.
+This version makes reaching physically impossible: the camera looks down into a gap too narrow for the hand,
+and the socket sits far below at the bottom. Only a hand is shown, no person.
 
 **Image prompt (Nano Banana 3, 9:16):**
 ```
-Photorealistic vertical 9:16 photo of a Malaysian living room in daylight. Close side view where a heavy dark wooden TV cabinet stands flush against a plain white wall, leaving a gap only two centimetres wide. A white UK-style three-pin (BS 1363) wall socket with a rocker switch is mounted low on the wall directly BEHIND the cabinet; only a thin sliver of the socket plate is visible through the narrow gap, most of it is covered by the cabinet. A hand holds a white UK three-pin charger plug at the opening of the gap; the plug is clearly much wider than the gap and cannot fit in. Correct UK plug: one vertical earth pin on top and two horizontal flat pins below. Soft natural daylight, realistic textures, natural hand with five fingers. No text, no logos, no watermark.
+Photorealistic vertical 9:16 photo in a Malaysian living room. The camera looks straight down from above into the narrow gap between the back of a low dark wooden TV cabinet and a plain white wall. The gap is only about five centimetres wide. At the very bottom of the gap, about sixty centimetres down near the floor, a white UK-style three-pin (BS 1363) wall socket with a rocker switch is visible on the wall, small and far below. At the top of the gap only a hand is visible, no person and no arm above the wrist: its fingertips hold a white UK three-pin charger plug (three rectangular pins) at the opening of the gap, and the hand is clearly too wide to fit in. A few dusty cables run down the gap. Soft daylight from above, the bottom of the gap slightly darker. Natural hand with five fingers. No text, no logos, no watermark, no TV screen visible.
 ```
 **Motion prompt (Frames to Video):**
 ```
-The hand tries to push the plug into the narrow gap behind the cabinet, but the plug bumps against the cabinet edge and cannot fit. The hand tries once more at a different angle, then gives up and pulls the plug away. Static camera. Keep the cabinet flush against the wall and the socket hidden behind it, exactly as they are. No text.
+The fingers push the plug down into the narrow gap; it slips in only a few centimetres before the knuckles hit the cabinet and the wall. The plug hangs there, still far above the socket at the bottom of the gap. The hand wiggles it twice, then pulls it back out. The hand never goes into the gap past the knuckles and the plug never reaches the socket. Static camera looking straight down. Keep the cabinet, the wall, the gap width and the socket exactly as they are. No text.
 ```
 
 ## 2. `flow_02_wayar.mp4` (10–16s, messy cables)
