@@ -71,8 +71,10 @@ Photorealistic vertical 9:16 close-up photo of a cluttered wooden bedside table 
 ```
 **Motion prompt (Frames to Video):**
 ```
-A hand enters the frame from the bottom and grabs the white cable plugged into the phone, pulls it up, and the whole knot of black and white cables gets dragged along with it, sliding over the phone. The hand stops, the cables still tangled. Slow, slight camera drift. Keep the power strip, the chargers, the table and everything else exactly as they are. No text.
+A hand enters the frame from the bottom and grabs the white cable plugged into the phone, pulls it up, and the whole knot of black and white cables gets dragged along with it, sliding over the phone. The hand stops, the cables still tangled. Static camera, the camera never tilts up to the wall and the wall socket stays out of frame. Keep the power strip, the chargers, the table and everything else exactly as they are. No text.
 ```
+
+Take 1 used: 0.2–4.6s, slowed to 5.7s (after 4.8s the camera tilted up and showed a non-UK wall socket).
 
 ## 3. `flow_03_kemas.mp4` (36–40s, the tidy result + CTA)
 **Mode:** Frames to Video. Upload **`flow/frame_kemas.jpg`** as the starting frame.
