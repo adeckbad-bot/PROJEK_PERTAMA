@@ -44,10 +44,10 @@ timeline = [
 ]
 # Dipakai bila klip pertama setiap entri ada; "a.mp4|b.jpg" = guna b.jpg sampai a.mp4 siap.
 # caption_raise: naikkan sarikata dalam tempoh ini (supaya tak tutup soket dalam klip pembuka)
-caption_raise = [[0.0, 8.0]]
+caption_raise = [[0.0, 10.2]]
 timeline_flow = [
   ["flow_01_masalah.mp4", 0.0],  # Flow: soket rendah tersorok belakang perabot, plug tak sampai
-  ["before_center.jpg", 8.0],    # nak cas phone pun kena merangkak
+  ["flow_01b_tv.mp4|before_center.jpg", 5.9],  # Flow: belakang kabinet TV, tangan tersekat (dari "belakang sofa")
   ["flow_02_wayar.mp4|before_wide.jpg", 10.2],   # Flow: wayar berselirat atas meja
   ["img2.jpg", 15.8],            # ni solusi dia (before/after)
   ["img7.jpg", 17.8],
