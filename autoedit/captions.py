@@ -54,6 +54,7 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,{font},{fs},{WHITE},{WHITE},{BLACK},{SHADOW},-1,0,0,0,100,100,0,0,1,7,3,2,90,150,{int(H * (0.22 if v.get("image_fit") == "blur" else 0.30))},1
+Style: SubHigh,{font},{fs},{WHITE},{WHITE},{BLACK},{SHADOW},-1,0,0,0,100,100,0,0,1,7,3,2,90,150,{int(H * 0.42)},1
 Style: Hook,{font},{int(fs * 0.9)},{BLACK},{BLACK},{WHITE},{WHITE},-1,0,0,0,100,100,0,0,3,18,0,8,90,150,{int(H * 0.14)},1
 Style: Price,{font},{int(fs * 0.85)},{WHITE},{WHITE},{RED},{RED},-1,0,0,0,100,100,0,0,3,16,0,8,90,150,{int(H * 0.14)},1
 Style: CTA,{font},{int(fs * 0.95)},{BLACK},{BLACK},{YELLOW},{YELLOW},-1,0,0,0,100,100,0,0,3,22,0,5,90,150,0,1
@@ -95,7 +96,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 if j == i:
                     t = "{\\c" + YELLOW + "&\\fscx108\\fscy108}" + t + "{\\c" + WHITE + "&\\fscx100\\fscy100}"
                 parts.append(t)
-            add(1, start, min(end, cta_start), "Sub", " ".join(parts))
+            raised = any(a <= start < b for a, b in (v.get("caption_raise") or []))
+            add(1, start, min(end, cta_start), "SubHigh" if raised else "Sub", " ".join(parts))
 
     # --- hook (top, first seconds)
     if hook:

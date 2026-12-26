@@ -86,11 +86,19 @@ def build_sequence(clips: list[Path], total: float, v: dict, work: Path, log=pri
     work.mkdir(parents=True, exist_ok=True)
     names = {c.name for c in clips}
     if v.get("timeline_flow"):
-        need = [str(n) for n, _ in v["timeline_flow"]]
-        missing = sorted(set(need) - names)
+        # an entry may list fallbacks: "flow_02.mp4|before_wide.jpg" -> first file that exists
+        resolved, missing, waiting = [], [], []
+        for n, t in v["timeline_flow"]:
+            opts = str(n).split("|")
+            pick = next((o for o in opts if o in names), None)
+            if pick is None:
+                missing.append(opts[0])
+            elif pick != opts[0]:
+                waiting.append(opts[0])
+            resolved.append([pick or opts[0], t])
         if not missing:
-            log("  guna timeline_flow (klip video Flow)")
-            return _timeline_sequence(clips, total, dict(v, timeline=v["timeline_flow"]), work, log)
+            log("  guna timeline_flow" + (f" (belum ada, guna gambar: {', '.join(waiting)})" if waiting else ""))
+            return _timeline_sequence(clips, total, dict(v, timeline=resolved), work, log)
         log(f"  timeline_flow belum lengkap (tiada: {', '.join(missing)}), guna timeline gambar")
     if v.get("timeline"):
         return _timeline_sequence(clips, total, v, work, log)

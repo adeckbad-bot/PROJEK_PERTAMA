@@ -35,7 +35,11 @@ The man pushes his arm a little further down into the gap, straining, but the pl
 ```
 Photorealistic vertical 9:16 photo of a Malaysian living room in the evening. Side view of a fabric sofa pushed against a plain beige wall. Low on the wall near the floor, hidden in the narrow gap behind the sofa, a white UK-style three-pin (BS 1363) wall socket with a rocker switch is partly visible. A hand and forearm reach over the sofa backrest and down into the gap holding a white phone charger plug; the hand is still well above the socket. Soft warm evening light, realistic textures, natural hand with five fingers, the gap and the socket clearly readable in the lower half of the frame. No text, no logos, no watermark.
 ```
-**Motion prompt (Frames to Video):**
+**Motion prompt (Frames to Video), v2.** The first take failed: the plug went right down next to the socket, so it looked easy to plug in.
+```
+The hand moves down only a little, stops at the level of the sofa seat cushion, and cannot go any lower because the sofa arm blocks the elbow. The plug never goes below the sofa cushion and never comes near the socket; the socket stays far below, out of reach, near the floor. The fingers wiggle the plug in frustration for two seconds, then the hand lifts back up. The plug keeps its three rectangular UK pins. Static camera. Keep the sofa, the wall and the socket exactly as they are. No text.
+```
+Old motion prompt (do not use):
 ```
 The hand stretches further down along the narrow gap beside the sofa toward the low wall socket, fingers straining, but the sofa arm stops the arm from going any lower and the plug stays far above the socket. The hand gives up and lifts back up. Static camera. Keep the sofa, the wall and the socket exactly as they are. No text.
 ```
