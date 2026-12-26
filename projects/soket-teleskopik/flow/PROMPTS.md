@@ -83,7 +83,7 @@ Take 1 used: 0.2–4.6s, slowed to 5.7s (after 4.8s the camera tilted up and sho
 Slow, smooth camera push-in toward the white wall-mounted socket strip. The phone on the desk lights up as it charges, soft afternoon sunlight moves gently across the wall. Calm, tidy, cosy room. Keep the socket strip, cables, tablet and desk exactly as they are, do not change their shape. Photorealistic. No text, no logos.
 ```
 
-## 4. `flow_04_atas_katil.mp4` (28–30s, "sampai paras atas katil")
+## 4. `flow_04_atas_katil.mp4` (SKIPPED: Veo erased the telescopic pole and turned the product into a flat wall socket; the real photo img9 is used instead) (28–30s, "sampai paras atas katil")
 **Mode:** Frames to Video. Upload **`flow/frame_atas_katil.jpg`** as the starting frame.
 
 ```
