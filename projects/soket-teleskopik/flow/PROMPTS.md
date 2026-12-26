@@ -58,6 +58,12 @@ Photorealistic vertical 9:16 photo in a Malaysian living room. The camera looks 
 The fingers push the plug down into the narrow gap; it slips in only a few centimetres before the knuckles hit the cabinet and the wall. The plug hangs there, still far above the socket at the bottom of the gap. The hand wiggles it twice, then pulls it back out. The hand never goes into the gap past the knuckles and the plug never reaches the socket. Static camera looking straight down. Keep the cabinet, the wall, the gap width and the socket exactly as they are. No text.
 ```
 
+**Approved frame:** `frame_masalah_tv.jpg` (side view, hand only, socket low near the floor).
+**Motion prompt for this frame:**
+```
+The hand lowers the plug only a few centimetres into the gap between the cabinet and the wall, then stops: the wrist is jammed between the cabinet edge and the wall and cannot go any deeper. The plug stays high in the gap, far above the socket near the floor. The fingers wiggle the plug twice in frustration, then the hand lifts it back up and out of the gap. The hand never moves lower than the top half of the cabinet and the plug never comes near the socket. Static camera. Keep the cabinet, the wall, the gap width, the cables and the socket exactly as they are. No text.
+```
+
 ## 2. `flow_02_wayar.mp4` (10–16s, messy cables)
 **Image prompt (Nano Banana 3, 9:16):**
 ```
